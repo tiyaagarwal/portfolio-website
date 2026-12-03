@@ -1468,7 +1468,7 @@
       cat:'Machine Learning · NLP · Full Stack', name:'Content Analyzer',
       tagline:'Social-post analyzer with OCR + AI',
       impact:'A deployed web app that takes a PDF or screenshot of a social-media draft, extracts the text (with automatic OCR fallback for scans), and returns an editorial breakdown: engagement score, tone, readability, concrete fixes, a rewritten version, alternative hooks, CTAs, and hashtags.',
-      metrics:[['0–100','engagement score'],['20','tests'],['Live','deployed']],
+      metrics:[['0–100','engagement score'],['23','tests'],['Live','deployed']],
       stack:['Python','Flask','pdfplumber','Tesseract OCR','Pillow','Claude API'],
       points:[
         'Built a text-extraction pipeline: PDFs are read via their embedded text layer, and scanned PDFs are auto-detected and rasterized (pypdfium2) then OCR\\u2019d with Tesseract — no manual "is this scanned?" step.',
@@ -1478,7 +1478,7 @@
       status:'', links:[{label:'GitHub ↗',url:'https://github.com/tiyaagarwal/social-media-content-analyzer'},{label:'Live demo ↗',url:'https://social-media-content-analyzer-p37j.onrender.com'}],
       problem:'Writing a social post that actually performs is guesswork — you can\\u2019t easily tell before posting whether the hook lands, whether it\\u2019s readable, or what\\u2019s missing. And drafts often live as screenshots or PDFs, not editable text.',
       approach:'A Flask app that ingests PDFs or images, extracts text (embedded layer first, OCR fallback for scans/screenshots), then scores and rewrites the post from its actual signals — with an optional Claude-backed path that degrades gracefully to the offline engine.',
-      outcome:'A live, deployed tool that turns any post draft into an editorial report — engagement score, tone, readability, strengths/fixes, a real rewrite, alternative hooks, CTAs, and keyword-derived hashtags — backed by a 20-test suite covering extraction, OCR fallback, and all endpoints.'
+      outcome:'A live, deployed tool that turns any post draft into an editorial report — engagement score, tone, readability, strengths/fixes, a real rewrite, alternative hooks, CTAs, and keyword-derived hashtags — backed by a 23-test suite covering extraction, OCR fallback, and all endpoints.'
     },
     {
       id:'astrodrift', num:'12', size:'third', cats:['full'],
