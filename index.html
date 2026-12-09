@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Full-stack & AI/ML developer at VIT Vellore. Open to SWE & AI/ML roles, 2027.">
 <meta name="twitter:image" content="https://tiya-agarwal-portfolio.vercel.app/og.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Tiya Agarwal","url":"https://tiya-agarwal-portfolio.vercel.app/","image":"https://tiya-agarwal-portfolio.vercel.app/profile.png","jobTitle":"Full-stack & AI/ML Developer","email":"mailto:tiya.agarwal04@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Vellore","addressRegion":"Tamil Nadu","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Vellore Institute of Technology"},"sameAs":["https://github.com/tiyaagarwal","https://www.linkedin.com/in/tiyaagarwal/","https://leetcode.com/u/tiyaagarwal04/"]}
+{"@context":"https://schema.org","@type":"Person","name":"Tiya Agarwal","url":"https://tiya-agarwal-portfolio.vercel.app/","image":"https://tiya-agarwal-portfolio.vercel.app/profile.png","jobTitle":"Full-stack & AI/ML Developer","email":"mailto:tiya.agarwal04@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Vellore","addressRegion":"Tamil Nadu","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Vellore Institute of Technology"},"sameAs":["https://github.com/tiyaagarwal","https://www.linkedin.com/in/tiyaagarwal/","https://leetcode.com/u/tiyaagarwal04/","https://www.instagram.com/_tiyaaa__/"]}
 </script>
 
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -251,6 +251,12 @@ h1,h2,h3,h4,p{margin:0}
 .metric b{display:block;font:500 19px/1.2 var(--display);letter-spacing:-.01em;color:var(--ink)}
 .metric span{font:500 10.5px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
 .foot-note{font-size:12.5px;color:var(--ink3);margin-top:-6px}
+.pub{display:inline-flex;align-self:flex-start;align-items:center;gap:9px;margin:-4px 0 0;padding:7px 13px;border:1px solid rgba(63,191,143,.4);border-radius:999px;background:rgba(63,191,143,.07);font:500 12px/1.35 var(--mono);letter-spacing:.01em;color:var(--emerald)}
+.pub::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.case-body .pub{margin:0 0 16px}
+.tlink.live{color:var(--emerald)}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 0 rgba(63,191,143,.55);animation:livePing 2s ease-out infinite;margin-right:2px}
+@keyframes livePing{0%{box-shadow:0 0 0 0 rgba(63,191,143,.55)}70%{box-shadow:0 0 0 7px rgba(63,191,143,0)}100%{box-shadow:0 0 0 0 rgba(63,191,143,0)}}
 .pj-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:auto;padding-top:6px}
 .pv-t{font:500 10.5px var(--mono);fill:var(--ink3);letter-spacing:.07em}
 .pv-v{font:500 11.5px var(--mono);fill:var(--ink2)}
@@ -347,20 +353,53 @@ dialog.case[open]{animation:slide .5s var(--ease)}
 .creds li a:hover{border-color:var(--blue-hi)}
 
 /* ---------- github ---------- */
-.gh{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,80px);margin-top:48px;align-items:start}
-.gh-nums{display:flex;gap:40px;margin:26px 0 24px}
-.gh-nums[hidden]{display:none}
-.gh-nums b{display:block;font:500 46px/1 var(--display);letter-spacing:-.04em}
-.gh-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.gh-list li a{display:grid;grid-template-columns:minmax(0,1fr) 140px 96px;gap:18px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line);transition:background .2s}
-.gh-list li a:hover{background:rgba(255,255,255,.02)}
-.gh-list strong{font:500 17px/1.3 var(--display);letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
-.gh-list strong svg{width:12px;height:12px;opacity:0;transition:opacity .2s,transform .3s var(--ease)}
-.gh-list a:hover strong svg{opacity:1;transform:translate(2px,-2px)}
-.gh-list small{display:block;color:var(--ink3);font-size:13.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gh-list .lang{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink2)}
-.gh-list .lang i{width:9px;height:9px;border-radius:50%;background:var(--ink4)}
-.gh-list time{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);text-align:right}
+/* ---------- open source: contribution calendar ---------- */
+.os-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end}
+.os-top .intro{margin:0}
+.os-card{position:relative;margin-top:44px;border:1px solid var(--line);border-radius:22px;background:var(--surface);padding:clamp(20px,2.6vw,34px)}
+.os-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.os-tabs{display:inline-flex;border:1px solid var(--line2);border-radius:12px;padding:3px;background:var(--bg2);flex-wrap:wrap}
+.os-tabs button{display:inline-flex;align-items:baseline;gap:10px;padding:9px 14px;border-radius:9px;font:500 12.5px/1 var(--mono);letter-spacing:.04em;color:var(--ink3);transition:background .2s,color .2s}
+.os-tabs button b{font-weight:500;color:var(--ink4);font-variant-numeric:tabular-nums;transition:color .2s}
+.os-tabs button:hover{color:var(--ink)}
+.os-tabs button[aria-selected="true"]{background:var(--surface2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.os-tabs button[aria-selected="true"] b{color:var(--blue-hi)}
+.os-tabs button:disabled{opacity:.45;cursor:not-allowed}
+.os-play{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px;border-radius:11px;border:1px solid var(--line2);font:500 12.5px/1 var(--mono);letter-spacing:.04em;color:var(--ink);transition:border-color .2s,background .2s}
+.os-play:hover{border-color:var(--blue);background:rgba(61,107,255,.08)}
+.os-play i{width:9px;height:9px;border-radius:50%;background:var(--violet);box-shadow:0 0 0 3px rgba(164,147,255,.18)}
+.os-stats{display:flex;flex-wrap:wrap;gap:14px 44px;margin:28px 0 22px}
+.os-stats div{min-width:110px}
+.os-stats b{display:block;font:500 clamp(28px,3vw,38px)/1 var(--display);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.os-stats span{display:block;margin-top:8px;font:500 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.os-cal-wrap{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;margin:0 -6px;padding:0 6px 6px}
+.os-cal{display:block;width:100%;min-width:760px;height:auto;overflow:visible}
+.os-cal text{font:500 10px var(--mono);fill:var(--ink4);letter-spacing:.04em}
+.os-cal .d{transform-box:fill-box;transform-origin:center;transition:transform .6s var(--ease),opacity .3s}
+.js .os-cal.pre .d{transform:scale(0)}
+.os-cal .d:hover,.os-cal .d.tip{stroke:var(--ink);stroke-width:1.2}
+.os-cal .today{fill:none;stroke:var(--line3);stroke-dasharray:2 2}
+.os-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:var(--ink3)}
+.os-legend{display:flex;align-items:center;gap:7px;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink4)}
+.os-legend svg{width:96px;height:16px}
+.os-tip{position:absolute;z-index:5;pointer-events:none;padding:8px 11px;border-radius:9px;background:var(--surface2);border:1px solid var(--line2);font:500 12px/1.35 var(--sans);color:var(--ink);white-space:nowrap;transform:translate(-50%,calc(-100% - 12px));box-shadow:0 12px 30px -12px rgba(0,0,0,.7)}
+.os-tip span{color:var(--ink3)}
+.os-tip[hidden]{display:none}
+.os-prs{margin-top:64px}
+.os-pr-list{list-style:none;margin:0;padding:0}
+.os-pr-list a{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) auto auto;gap:22px;align-items:center;padding:20px 4px;border-top:1px solid var(--line);transition:background .25s}
+.os-pr-list li:last-child a{border-bottom:1px solid var(--line)}
+.os-pr-list a:hover{background:rgba(255,255,255,.02)}
+.os-pr-list strong{display:block;font:500 18px/1.3 var(--display);letter-spacing:-.015em}
+.os-pr-list small{display:block;margin-top:4px;color:var(--ink3);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.os-pr-list .t{color:var(--ink2);font-size:14.5px}
+.os-pr-list .loc{font:500 11.5px var(--mono);letter-spacing:.04em;color:var(--ink3);white-space:nowrap}
+.os-pr-list .loc .add{color:var(--emerald)}.os-pr-list .loc .del{color:var(--coral)}
+.st-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.st-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-open{color:var(--emerald);border-color:rgba(63,191,143,.4)}
+.st-merged{color:var(--violet);border-color:rgba(164,147,255,.4)}
+.st-closed{color:var(--ink3)}
 
 /* ---------- contact ---------- */
 .contact .big{font:500 clamp(52px,9.6vw,140px)/.92 var(--display);letter-spacing:-.055em;margin:6px 0 0}
@@ -404,6 +443,101 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
 .js [data-reveal].in{opacity:1;transform:none}
 
 /* ---------- responsive ---------- */
+/* ---------- secrets ---------- */
+.foot-bottom{position:relative;align-items:center}
+.eggbar{display:none;align-items:center;gap:8px;position:relative}
+.js .eggbar{display:inline-flex}
+.eggs-count{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink3);border-bottom:1px dashed var(--line3);padding:3px 0;margin-right:10px;transition:color .2s}
+.eggs-count:hover,.eggs-count[aria-expanded="true"]{color:var(--ink)}
+.eggs-count.bump{animation:eggBump .8s var(--ease)}
+@keyframes eggBump{0%{color:var(--emerald);transform:translateY(0)}30%{transform:translateY(-3px)}100%{transform:none}}
+.ico{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:9px;color:var(--ink3);transition:color .2s,border-color .2s}
+.ico:hover{color:var(--ink);border-color:var(--line3)}
+.ico svg{width:15px;height:15px}
+.eggs-panel{position:absolute;z-index:60;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%);width:min(430px,calc(100vw - 28px));border:1px solid var(--line2);border-radius:16px;background:var(--surface);box-shadow:0 30px 70px -30px rgba(0,0,0,.85);font:400 14px/1.45 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink2);text-align:left;overflow:hidden}
+.eggs-panel[hidden]{display:none}
+.eggs-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+.eggs-head b{font:500 15px var(--display);color:var(--ink);letter-spacing:-.01em}
+.eggs-x{width:28px;height:28px;border-radius:8px;color:var(--ink3);font-size:18px;line-height:1}
+.eggs-x:hover{background:var(--surface2);color:var(--ink)}
+.eggs-panel ol{list-style:none;margin:0;padding:0;max-height:min(420px,60vh);overflow:auto}
+.eggs-panel li{display:grid;grid-template-columns:14px 1fr;gap:12px;padding:12px 18px;border-top:1px solid var(--line)}
+.eggs-panel li i{width:12px;height:12px;margin-top:4px;border-radius:50%;border:1.5px solid var(--line3)}
+.eggs-panel li.got i{background:var(--emerald);border-color:var(--emerald)}
+.eggs-panel li b{display:block;font-weight:500;color:var(--ink)}
+.eggs-panel li small{display:block;margin-top:2px;font-size:13px;color:var(--ink3)}
+.eggs-panel li.got small{color:var(--emerald)}
+.eggs-done{padding:14px 18px;border-top:1px solid var(--line);color:var(--ink)}
+.eggs-done a{color:var(--blue-hi);text-decoration:underline}
+.eggs-reset{display:block;width:100%;padding:12px 18px;border-top:1px solid var(--line);font:500 12px var(--mono);letter-spacing:.06em;color:var(--ink4);text-align:left}
+.eggs-reset:hover{color:var(--ink2)}
+.brand-mark.talk svg{animation:markTalk 3.4s var(--ease)}
+.brand-mark.talk circle:nth-of-type(3){animation:markHub 3.4s ease-in-out}
+@keyframes markTalk{0%{transform:none}20%{transform:rotate(-18deg) scale(1.15)}45%{transform:rotate(360deg) scale(1.25)}70%{transform:rotate(360deg) scale(1.1)}100%{transform:rotate(360deg)}}
+@keyframes markHub{0%,100%{fill:#3D6BFF}40%,70%{fill:#3FBF8F}}
+dialog.pal{margin:12vh auto auto;width:min(600px,calc(100vw - 28px));max-height:76vh;padding:0;border:1px solid var(--line2);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:0 40px 90px -30px rgba(0,0,0,.85);overflow:hidden}
+dialog.pal::backdrop,dialog.term::backdrop{background:rgba(4,5,7,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.pal-in{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);color:var(--ink3)}
+.pal-in svg{width:17px;height:17px;flex:none}
+.pal-in input{flex:1;min-width:0;background:none;border:0;outline:0;font:400 16px var(--sans);color:var(--ink)}
+.pal-in kbd{font:500 10.5px var(--mono);letter-spacing:.06em;padding:4px 7px;border:1px solid var(--line2);border-radius:6px;color:var(--ink4)}
+.pal-list{list-style:none;margin:0;padding:8px;max-height:min(420px,58vh);overflow:auto}
+.pal-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;cursor:pointer;font-size:15px;color:var(--ink2)}
+.pal-list li small{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink4)}
+.pal-list li[aria-selected="true"]{background:var(--surface2);color:var(--ink)}
+.pal-list li[aria-selected="true"] small{color:var(--blue-hi)}
+.pal-list .pal-empty{cursor:default;color:var(--ink3)}
+dialog.term{margin:auto auto 24px;width:min(780px,calc(100vw - 24px));height:min(460px,72vh);padding:0;border:1px solid var(--line2);border-radius:14px;background:#07090C;color:var(--ink2);font:500 13.5px/1.65 var(--mono);box-shadow:0 40px 90px -30px rgba(0,0,0,.9);overflow:hidden}
+dialog.term[open]{display:flex;flex-direction:column}
+.term-top{display:flex;align-items:center;gap:7px;padding:10px 12px 10px 14px;border-bottom:1px solid var(--line);color:var(--ink4);font-size:11px;letter-spacing:.06em}
+.term-top i{width:10px;height:10px;border-radius:50%;background:var(--line2)}
+.term-top span{flex:1;text-align:center}
+.term-x{width:26px;height:26px;border-radius:7px;color:var(--ink3);font-size:17px;line-height:1}
+.term-x:hover{background:var(--surface2);color:var(--ink)}
+.term-out{flex:1;overflow:auto;padding:14px 16px;white-space:normal;word-break:break-word}
+.term-out .c{color:var(--ink)}.term-out .ok{color:var(--emerald)}.term-out .err{color:var(--coral)}.term-out .dim,.term-out span.dim{color:var(--ink4)}
+.term-out a{color:var(--blue-hi);text-decoration:underline}
+.term-out .rows{display:grid;grid-template-columns:max-content 1fr;gap:1px 22px}
+.more-head .tlink{white-space:nowrap}
+@media (max-width:760px){
+  .eggs-panel{position:fixed;left:12px;right:12px;bottom:12px;transform:none;width:auto}
+  .eggs-panel ol{max-height:52vh}
+  .term-out .rows{grid-template-columns:1fr;gap:0}
+  .term-out .rows span:nth-child(even){margin-bottom:6px}
+  dialog.term{margin-bottom:12px;height:min(520px,78vh)}
+}
+.term-line{display:flex;gap:10px;align-items:center;padding:11px 16px;border-top:1px solid var(--line)}
+.term-line span{color:var(--emerald)}
+.term-line input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:inherit}
+.os-hud{margin:24px 0 20px}
+.os-hud-row{display:flex;flex-wrap:wrap;gap:10px 36px;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.os-hud-row b{margin-left:8px;font:500 26px/1 var(--display);letter-spacing:-.03em;color:var(--ink);text-transform:none;vertical-align:-4px}
+.os-hud-row .lives{color:var(--violet);font:500 15px var(--mono);letter-spacing:.2em;vertical-align:1px}
+.os-hud-row .lives em{font-style:normal;color:var(--ink4)}
+.os-hud p{margin-top:12px;color:var(--ink2);font-size:14.5px}
+.gaming .os-stats{display:none}
+.gaming .os-cal .d{cursor:crosshair}
+.os-cal .d.cand{fill:var(--violet)}
+.os-cal .d.won{fill:var(--emerald)}
+.os-cal .d.lost{fill:var(--coral)}
+.os-cal .ring{fill:transparent;stroke:var(--violet);stroke-width:1.8;stroke-dasharray:62.9;stroke-dashoffset:0;transform:rotate(-90deg);transform-box:fill-box;transform-origin:center;animation:ringDown linear forwards;cursor:pointer;pointer-events:all}
+@keyframes ringDown{to{stroke-dashoffset:62.9}}
+main > section{transition:transform .7s var(--ease),filter .7s}
+body.partitioned main > section:nth-of-type(even){filter:saturate(.4) brightness(.75)}
+@media (prefers-reduced-motion:no-preference){
+  body.partitioned main > section:nth-of-type(odd){transform:translateX(-16px) rotate(-.3deg)}
+  body.partitioned main > section:nth-of-type(even){transform:translateX(16px) rotate(.3deg)}
+}
+.part-line{position:fixed;top:0;bottom:0;left:50%;z-index:70;border-left:2px dashed var(--coral);opacity:0;transition:opacity .4s;pointer-events:none}
+.part-line.show{opacity:.75}
+.part-banner{position:fixed;left:50%;top:84px;z-index:75;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 28px);padding:11px 16px;border-radius:12px;border:1px solid rgba(255,122,89,.45);background:rgba(24,14,12,.94);font:500 12px/1.4 var(--mono);letter-spacing:.03em;color:var(--coral);transform:translate(-50%,-12px);opacity:0;transition:opacity .35s,transform .45s var(--ease),color .3s,border-color .3s,background .3s}
+.part-banner.show{opacity:1;transform:translate(-50%,0)}
+.part-banner i{width:8px;height:8px;flex:none;border-radius:50%;background:currentColor;animation:pulse 1s ease-in-out infinite}
+.part-banner.healed{color:var(--emerald);border-color:rgba(63,191,143,.45);background:rgba(10,22,17,.94)}
+.name.shattered .ch{visibility:hidden}
+.name.blink{animation:pulse .6s ease-in-out}
+canvas.shatter{position:absolute;z-index:40;pointer-events:none;transition:opacity .3s}
+canvas.shatter.fade{opacity:0}
 @media (max-width:1080px){
   .nav-links,.nav-status{display:none}
   .menu-btn{display:grid}
@@ -415,7 +549,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
   .feat{grid-template-columns:1fr}
   .feat .pv{order:0;border-left:0;border-bottom:1px solid var(--line)}
   .c-7,.c-5{grid-column:span 12}
-  .ach-grid,.gh,.contact-grid{grid-template-columns:1fr}
+  .ach-grid,.os-top,.contact-grid{grid-template-columns:1fr}
 }
 @media (max-width:760px){
   .nav-side .btn{display:none}
@@ -438,8 +572,10 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
   .sk-row{grid-template-columns:40px minmax(0,1fr);gap:6px 12px}
   .sk-row .sk-items{grid-column:1/-1}
   .creds ul{grid-template-columns:1fr}
-  .gh-list li a{grid-template-columns:minmax(0,1fr) auto}
-  .gh-list time{display:none}
+  .os-pr-list a{grid-template-columns:minmax(0,1fr) auto;gap:10px 16px}
+  .os-pr-list .t{grid-column:1/-1;order:3}
+  .os-pr-list .loc{display:none}
+  .os-stats{gap:14px 28px}
   .socials a{grid-template-columns:96px minmax(0,1fr) auto}
   .foot{grid-template-columns:1fr}
   .ach li{grid-template-columns:36px minmax(0,1fr)}
@@ -467,7 +603,7 @@ html.boot-on{overflow:hidden}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important}
   .js [data-reveal]{opacity:1;transform:none}
   .name .ch{transform:none}
-  .flow,.scan,.eq,.spin,.pulse,.caret,.dot::after,.portrait .frame::before{animation:none!important}
+  .flow,.scan,.eq,.spin,.pulse,.caret,.dot::after,.portrait .frame::before,.os-cal .ring{animation:none!important}
 }
 </style>
 </head>
@@ -571,7 +707,7 @@ html.boot-on{overflow:hidden}
     </div>
     <div class="stats">
       <div class="stat" data-reveal>
-        <p class="num">8<sup>+</sup></p>
+        <p class="num">12<sup>+</sup></p>
         <div class="units" id="uProjects" aria-hidden="true"></div>
         <p class="label">Projects built &amp; shipped</p>
       </div>
@@ -633,7 +769,7 @@ html.boot-on{overflow:hidden}
   <div class="wrap">
     <div class="sec-head label" data-reveal><span class="idx">03</span><span>Projects</span></div>
     <h2 class="h2" id="pj-h" data-reveal>Selected work, <span>drawn as systems.</span></h2>
-    <p class="intro" data-reveal>An AIOps platform, two RAG systems, on-device ML and a full penetration test. The figures are schematics of how each one works, not screenshots. Open any project for the full case study.</p>
+    <p class="intro" data-reveal>A federated-learning paper, an AIOps platform, RAG infrastructure, Raft tested by fault injection and a full penetration test. The FedCB figure plots real results; the others are schematics of how each system works, not screenshots. Open any project for the full case study.</p>
     <div class="pj-grid" id="pjGrid"></div>
     <div class="more" data-reveal>
       <div class="more-head"><h3>More work</h3><a class="tlink" href="https://github.com/tiyaagarwal?tab=repositories" target="_blank" rel="noopener">All repositories <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div>
@@ -700,26 +836,28 @@ html.boot-on{overflow:hidden}
 <section class="sec" id="github" aria-labelledby="gh-h">
   <div class="wrap">
     <div class="sec-head label" data-reveal><span class="idx">06</span><span>Open source</span></div>
-    <div class="gh">
-      <div data-reveal>
-        <h2 class="h2" id="gh-h" style="font-size:clamp(34px,4vw,52px)">On GitHub.</h2>
-        <div class="gh-nums" id="ghNums" hidden>
-          <div><b id="ghRepos"></b><span class="label">Public repos</span></div>
-          <div><b id="ghLast"></b><span class="label">Last push</span></div>
-        </div>
-        <p class="intro" id="ghNote" style="font-size:15.5px">Code for every project on this page lives in public repositories.</p>
-        <p style="margin-top:24px"><a class="btn btn-sm" href="https://github.com/tiyaagarwal" target="_blank" rel="noopener">github.com/tiyaagarwal <svg class="i-ne" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p>
-      </div>
-      <div data-reveal>
-        <p class="label" id="ghListLabel" style="margin-bottom:14px">Project repositories</p>
-        <ul class="gh-list" id="ghList">
-          <li><a href="https://github.com/tiyaagarwal/RootPilot" target="_blank" rel="noopener"><span><strong>RootPilot</strong><small>AIOps observability with a GenAI copilot</small></span><span class="lang"><i style="background:#B07219"></i>Java · TypeScript</span><time></time></a></li>
-          <li><a href="https://github.com/tiyaagarwal/raglean" target="_blank" rel="noopener"><span><strong>raglean</strong><small>Cost/latency optimization layer for RAG</small></span><span class="lang"><i style="background:#3572A5"></i>Python</span><time></time></a></li>
-          <li><a href="https://github.com/tiyaagarwal/MockMate" target="_blank" rel="noopener"><span><strong>MockMate</strong><small>AI mock interviews with video scoring</small></span><span class="lang"><i style="background:#3572A5"></i>Python · React</span><time></time></a></li>
-          <li><a href="https://github.com/tiyaagarwal/Sagevault" target="_blank" rel="noopener"><span><strong>Sagevault</strong><small>AI knowledge-management platform</small></span><span class="lang"><i style="background:#F1E05A"></i>JavaScript</span><time></time></a></li>
-        </ul>
-      </div>
+    <div class="os-top" data-reveal>
+      <h2 class="h2" id="gh-h">A year of building, <span>one dot a day.</span></h2>
+      <p class="intro">Commits, pull requests and reviews on GitHub, plus the pull requests I’ve sent to other people’s projects. The calendar refreshes every day.</p>
     </div>
+    <div class="os-card" id="osCard" data-reveal>
+      <div class="os-bar">
+        <div class="os-tabs" role="tablist" aria-label="Contribution year" id="osTabs"></div>
+        <button class="os-play" type="button" id="osPlay" data-egg-game><i aria-hidden="true"></i>Play: leader election</button>
+      </div>
+      <div class="os-stats" id="osStats"></div>
+      <div class="os-cal-wrap" id="osCalWrap"><svg class="os-cal pre" id="osCal" role="img" aria-label="GitHub contribution calendar"></svg></div>
+      <div class="os-foot" id="osFoot">
+        <p id="osNote">One dot per day. The bigger and brighter the dot, the busier the day.</p>
+        <div class="os-legend" aria-hidden="true">Less <svg viewBox="0 0 96 16" id="osLegend"></svg> More</div>
+      </div>
+      <div class="os-tip" id="osTip" role="status" hidden></div>
+    </div>
+    <div class="os-prs" data-reveal>
+      <div class="more-head"><h3>Pull requests to other projects</h3><a class="tlink" href="https://github.com/pulls?q=is%3Apr+author%3Atiyaagarwal+-user%3Atiyaagarwal" target="_blank" rel="noopener">All on GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div>
+      <ul class="os-pr-list" id="osPrs"></ul>
+    </div>
+    <noscript><p class="intro">My contributions are on <a href="https://github.com/tiyaagarwal">github.com/tiyaagarwal</a>.</p></noscript>
   </div>
 </section>
 
@@ -762,11 +900,19 @@ html.boot-on{overflow:hidden}
         <a href="https://github.com/tiyaagarwal" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/tiyaagarwal/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://leetcode.com/u/tiyaagarwal04/" target="_blank" rel="noopener">LeetCode</a>
+        <a href="https://www.instagram.com/_tiyaaa__/" target="_blank" rel="noopener">Instagram</a>
         <a href="Tiya_Agarwal_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
       </nav>
       <a class="btn btn-sm" href="#top">Back to top <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></a>
     </div>
-    <div class="foot-bottom label"><span>© 2026 Tiya Agarwal</span><span>Vellore · Tamil Nadu · India</span></div>
+    <div class="foot-bottom label"><span>© 2026 Tiya Agarwal</span>
+      <span class="eggbar">
+        <button class="eggs-count" id="eggsBtn" type="button" aria-expanded="false" aria-controls="eggsPanel"><span id="eggsN">0</span> of 7 secrets found</button>
+        <button class="ico" id="palBtn" type="button" aria-label="Search the site (Ctrl K)" title="Search · Ctrl K"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg></button>
+        <button class="ico" id="termBtn" type="button" aria-label="Open the terminal" title="Terminal · `"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="2"/><path d="m4.8 6.4 2 1.7-2 1.7M8.6 10h2.8"/></svg></button>
+        <div class="eggs-panel" id="eggsPanel" role="region" aria-label="Secrets" hidden></div>
+      </span>
+      <span>Vellore · Tamil Nadu · India</span></div>
   </div>
 </footer>
 
@@ -958,21 +1104,23 @@ const PROJECTS = [
     {
       id:'fedcb', num:'01', size:'feat', cats:['ai'],
       cat:'AI/ML Research · Federated Learning', name:'FedCB-PedBrain',
-      tagline:'Federated learning for pediatric brain tumor AI',
-      impact:'A class-imbalance-aware federated learning framework for joint classification and segmentation of pediatric brain tumors across 19 hospitals — extending a Nature Communications FL platform to solve a failure mode the base paper identifies but leaves open.',
-      metrics:[['0.194→0.625','worst-class F1'],['0.618→0.709','macro-F1'],['19','hospitals']],
-      stack:['Python','PyTorch','NumPy','Federated Learning','Medical Imaging (MRI)','Google Colab'],
+      tagline:'Class-balance-aware federated learning for pediatric brain tumor MRI',
+      pub:'Journal manuscript submitted · Results in Engineering',
+      impact:'CBWA is a federated aggregation rule that weights each hospital by more than its data volume: it also counts how well that hospital handles every tumor type. Trained on real MRI from 16 hospitals and tested on 2 outside hospitals, it beat FedAvg on tumor segmentation at every one of the 16.',
+      metrics:[['0.661→0.769','in-network Dice vs FedAvg'],['16 / 16','hospitals with higher Dice'],['1,091','patients · 18 hospitals']],
+      stack:['Python','PyTorch','Federated Learning','Medical Imaging (MRI)','I3D','Kaggle GPUs'],
       points:[
-        'Designed a Class-Balance-aware Weighted Aggregation (CBWA) rule and a class-balanced local training loss to fix a class-imbalance failure mode the base research identifies but does not solve.',
-        'Reweighted client contributions by a dampened data-volume term combined with each client’s performance on a class-balanced reference set.',
-        'Built a complete PyTorch federated learning package — model, loss, aggregation, and client/server orchestration — mirroring the base architecture and warm-up training protocol.',
-        'Validated the aggregation mechanism on a synthetic proof-of-concept reproducing the base paper’s heterogeneity pattern, improving worst-class F1 from 0.194 to 0.625 and macro-F1 from 0.618 to 0.709.'
+        'Designed Class-Balance-aware Weighted Aggregation (CBWA): each hospital’s update is weighted by a dampened data-volume term combined with its performance on a class-balanced validation set, alongside a class-balanced local training loss.',
+        'Trained FedAvg, FedProx and CBWA for 200 rounds from the same pretrained I3D model across 16 hospitals (rounds 1–50 warm up on the two largest sites), then evaluated on 215 in-network patients and two external hospitals.',
+        'CBWA gave the best segmentation of the three methods: in-network Dice 0.769 against 0.661 for FedAvg and 0.717 for FedProx, higher for 206 of 215 patients (Wilcoxon p = 9.4 × 10⁻³⁴) and at all 16 hospitals.',
+        'Reported the limits alongside the gains: in-network macro-F1 rose from 0.441 to 0.545 over FedAvg, but FedProx scored higher on F1 (0.646), and the difference in tumor-type accuracy was not significant (McNemar p = 0.88).',
+        'Re-evaluated the base study’s released federated and centralised checkpoints with the same code on the same external patients, so the comparison is like for like.'
       ],
-      status:'Full-scale training and evaluation are pending access to the real FLPedBrain dataset (Stanford Digital Repository / Hugging Face).',
-      links:[],
-      problem:'Federated learning lets hospitals train a shared model without pooling sensitive patient scans — but when tumor classes are unevenly distributed across sites, standard averaging (FedAvg) collapses on rare classes. The base Nature Communications platform names this class-imbalance failure mode but stops short of solving it.',
-      approach:'I designed a Class-Balance-aware Weighted Aggregation (CBWA) rule paired with a class-balanced local training loss. Instead of weighting each client purely by data volume, CBWA dampens the volume term and blends in each client’s accuracy on a shared class-balanced reference set — so a site that handles rare classes well counts for more.',
-      outcome:'On a synthetic proof-of-concept reproducing the base paper’s exact heterogeneity pattern, CBWA lifted worst-class F1 from 0.194 to 0.625 and macro-F1 from 0.618 to 0.709 — validating the mechanism before real-data training.'
+      status:'Manuscript submitted to Results in Engineering (T. Agarwal, C. Patil, S. Saman). The public repository holds the training and evaluation pipeline and every reported score; it contains no patient data or model weights.',
+      links:[{label:'Paper code ↗',url:'https://github.com/tiyaagarwal/cbwa-aggregation'}],
+      problem:'Federated learning lets hospitals train one model without pooling patient scans. But pediatric brain tumor types are spread very unevenly across hospitals, and standard federated averaging (FedAvg) lets the biggest sites dominate, so rarer tumor types and small hospitals lose out. The base Nature Communications federated study names this class-imbalance problem but leaves it open.',
+      approach:'CBWA changes only the aggregation step. Instead of weighting each hospital purely by how many patients it has, it dampens that volume term and blends in how well the hospital’s model does across every tumor type, so a small site that handles rare classes well counts for more. FedAvg, FedProx and CBWA were each trained for 200 rounds from the same pretrained I3D model on Kaggle GPUs and scored with the same evaluation code.',
+      outcome:'CBWA produced the best tumor segmentation of the three methods: in-network Dice 0.769 against 0.661 for FedAvg, higher at every one of the 16 hospitals, and higher at both external hospitals (0.699→0.801 and 0.623→0.759). Classification gains were smaller and not statistically significant, and FedProx scored higher on F1; both are reported next to the gains.'
     },
     {
       id:'rootpilot', num:'02', size:'half', cats:['full','backend'],
@@ -986,7 +1134,7 @@ const PROJECTS = [
         'Integrated Gemini as an SRE copilot: a natural-language endpoint answers questions about an incident with the incident context injected, exposed through a JWT-secured REST API alongside an AI-generated executive summary.',
         'Built the React/TypeScript dashboard including a React Flow service-topology view; deployed backend on Railway, frontend on Vercel, with managed Postgres/Redis/RabbitMQ.'
       ],
-      status:'', links:[{label:'GitHub ↗',url:'https://github.com/tiyaagarwal/RootPilot'}],
+      status:'', links:[{label:'Live site ↗',url:'https://rootpilot-frontend.vercel.app'},{label:'GitHub ↗',url:'https://github.com/tiyaagarwal/RootPilot'}],
       problem:'When infrastructure spans dozens of services, an incident in one place cascades into confusing alerts everywhere. Teams lose time figuring out which failure is the root cause and which service is actually at risk.',
       approach:'RootPilot is an SRE operations console across three services — a Spring Boot event simulator, a Spring Boot analysis backend, and a React dashboard. The backend consumes RabbitMQ telemetry, statistically flags anomalies with a rolling Z-score window, and exposes both raw incidents and an AI-generated summary through a JWT-secured API, plus a copilot endpoint answered by Gemini with incident context injected.',
       outcome:'Operators get a service-topology view, statistically-detected anomalies, and a natural-language copilot for root-cause analysis — deployed with the backend on Railway, frontend on Vercel, and managed Postgres/Redis/Rabbit.'
@@ -1028,23 +1176,6 @@ const PROJECTS = [
       outcome:'Candidates get scored, structured feedback on recorded video answers — content and communication — through a service-oriented FastAPI backend with JWT auth and MongoDB session data.'
     },
     {
-      id:'repguard', num:'05', size:'half', cats:['iot','ai'],
-      cat:'IoT · TinyML · Embedded Systems', name:'RepGuard',
-      tagline:'Wearable that flags bad form in real time',
-      impact:'A forearm-worn ESP32 device that classifies gym reps as correct or incorrect form in real time — a Random Forest trained in Python is compiled directly to C if/else logic so the microcontroller runs inference with no ML runtime at all.',
-      metrics:[['50Hz','gyro sampling'],['12','features / rep'],['0','runtime deps on-device']],
-      stack:['ESP32','MPU6050','C / C++','scikit-learn','Flask'],
-      points:[
-        'Trained a Random Forest on 12 statistical features extracted from 50Hz gyroscope data per rep, then exported it directly to C if/else logic for on-device inference with no ML runtime library.',
-        'Segmented individual reps with a debounce state machine and gave single-LED blink-code feedback (1 blink = correct, 2 = incorrect) — deliberately designed to be usable by colorblind users.',
-        'Streamed results over TCP to a dependency-free browser dashboard; a synthetic dataset generator and ESP32 simulator let the ML pipeline and dashboard be built and tested without physical hardware.'
-      ],
-      status:'Originally a wearable-computing coursework project at VIT Vellore.', links:[{label:'GitHub ↗',url:'https://github.com/tiyaagarwal/RepGuard'}],
-      problem:'Bad form during strength training causes injury, but most people cannot see their own movement in real time and do not have a coach watching every rep.',
-      approach:'RepGuard is a full closed loop from raw 50Hz gyroscope motion to on-device classification: a debounce state machine segments reps, a Python-trained Random Forest is compiled to a static C header so the ESP32 needs no runtime ML library, and results stream over TCP to a browser dashboard.',
-      outcome:'A working wearable that flags incorrect form per rep with colorblind-friendly LED blink codes and a live dashboard — with a synthetic data generator and ESP32 simulator so the whole pipeline is testable without hardware.'
-    },
-    {
       id:'notevault', num:'06', size:'half', cats:['security','backend'],
       cat:'Cyber Security · VAPT', name:'NoteVault',
       tagline:'Black-box penetration test & remediation',
@@ -1058,10 +1189,46 @@ const PROJECTS = [
         'Closed 100% of critical/high findings — a ~73% reduction in aggregate CVSS risk — verified automatically rather than by manual re-check.'
       ],
       status:'The target app (NoteVault) is intentionally vulnerable and built solely for this assessment — a legally testable third-party target was not available, so both known-bad and remediated builds of the same codebase were created.',
-      links:[{label:'GitHub ↗',url:'https://github.com/tiyaagarwal/notevault-vapt-assessment'}],
+      links:[{label:'GitHub ↗',url:'https://github.com/tiyaagarwal/notevault-vapt-assessment'},{label:'Report ↗',url:'https://github.com/tiyaagarwal/notevault-vapt-assessment/blob/main/report/VAPT_Report.md'}],
       problem:'Understanding web-app security means finding real vulnerabilities, proving they are exploitable, and fixing them — not just naming OWASP categories. Doing that legally requires a target you own.',
       approach:'Since no legally testable third-party target was available, this project builds the target too: a deliberately vulnerable notes-sharing app alongside a remediated build, so the full VAPT lifecycle — scoping, exploitation, reporting, fix, retest — runs against known-good and known-bad versions of the same codebase.',
       outcome:'A professional VAPT report (executive summary, scope, per-finding PoCs, retest evidence table) covering 10 findings, plus a shell script that replays every critical/high PoC against the fixed build — closing 100% of critical/high findings and ~73% of aggregate CVSS risk, all reproducible from the repo.'
+    },
+    {
+      id:'raftsim', num:'06', size:'half', cats:['backend'],
+      cat:'Distributed Systems · Consensus', name:'raftsim',
+      tagline:'Raft consensus, verified by deterministic fault injection',
+      impact:'The Raft consensus algorithm in TypeScript, tested by a deterministic simulator that controls the clock, the network and every timer, so any failure replays exactly from one seed. 10,000 seeds of crashes and partitions pass with Raft’s safety properties checked as events happen.',
+      metrics:[['10,000','seeds · 0 failed'],['924,705','client ops checked'],['0','runtime dependencies']],
+      stack:['TypeScript','Node.js','Raft','Distributed Systems','Simulation testing'],
+      points:[
+        'Implemented leader election, log replication with fast backtracking, the section 5.4.2 commit rule, crash recovery, log compaction with InstallSnapshot, one-at-a-time membership changes, PreVote, CheckQuorum and leadership transfer.',
+        'Built a discrete-event simulator on a binary heap whose network delays, reorders, drops and duplicates messages, partitions the cluster and crashes nodes, all driven by one seed so a failure replays event for event.',
+        'Checks election safety, leader completeness, log matching, state-machine safety, snapshot integrity and configuration safety as events happen, plus exactly-once client requests and linearizability over what clients observed.',
+        'The fuzzer catches real bugs: re-enabling the classic figure-8 commit bug fails on seed 2425, and it found two liveness bugs in the membership-change design, both fixed and kept as regression tests.'
+      ],
+      status:'Fuzz figures measured over 10,000 seeds on an Apple Silicon Mac with Node 24: 62,126 crashes, 57,828 partitions, 0 failures.',
+      links:[],
+      problem:'Consensus code is easy to get almost right. The bugs live in rare interleavings of crashes, partitions and slow messages that a normal test suite never produces, and when one does show up it usually cannot be reproduced.',
+      approach:'raftsim runs the whole cluster inside a deterministic discrete-event simulator. One seed drives the clock, the network faults and every timer, and a safety checker watches Raft’s invariants as each event happens, while a linearizability checker judges only what clients saw.',
+      outcome:'10,000 seeds of crashes, partitions and membership changes pass, and any failure replays exactly with --seed n --trace. Re-introducing known Raft bugs makes the fuzzer fail on a specific seed, which is the evidence the checks have teeth.'
+    },
+    {
+      id:'repguard', num:'05', size:'half', cats:['iot','ai'],
+      cat:'IoT · TinyML · Embedded Systems', name:'RepGuard',
+      tagline:'Wearable that flags bad form in real time',
+      impact:'A forearm-worn ESP32 device that classifies gym reps as correct or incorrect form in real time — a Random Forest trained in Python is compiled directly to C if/else logic so the microcontroller runs inference with no ML runtime at all.',
+      metrics:[['50Hz','gyro sampling'],['12','features / rep'],['0','runtime deps on-device']],
+      stack:['ESP32','MPU6050','C / C++','scikit-learn','Flask'],
+      points:[
+        'Trained a Random Forest on 12 statistical features extracted from 50Hz gyroscope data per rep, then exported it directly to C if/else logic for on-device inference with no ML runtime library.',
+        'Segmented individual reps with a debounce state machine and gave single-LED blink-code feedback (1 blink = correct, 2 = incorrect) — deliberately designed to be usable by colorblind users.',
+        'Streamed results over TCP to a dependency-free browser dashboard; a synthetic dataset generator and ESP32 simulator let the ML pipeline and dashboard be built and tested without physical hardware.'
+      ],
+      status:'Originally a wearable-computing coursework project at VIT Vellore.', links:[],
+      problem:'Bad form during strength training causes injury, but most people cannot see their own movement in real time and do not have a coach watching every rep.',
+      approach:'RepGuard is a full closed loop from raw 50Hz gyroscope motion to on-device classification: a debounce state machine segments reps, a Python-trained Random Forest is compiled to a static C header so the ESP32 needs no runtime ML library, and results stream over TCP to a browser dashboard.',
+      outcome:'A working wearable that flags incorrect form per rep with colorblind-friendly LED blink codes and a live dashboard — with a synthetic data generator and ESP32 simulator so the whole pipeline is testable without hardware.'
     },
     {
       id:'sagevault', num:'07', size:'third', cats:['genai','full'],
@@ -1075,23 +1242,10 @@ const PROJECTS = [
         'Designed secure REST APIs for JWT-based authentication, document upload/retrieval, and real-time chat messaging.',
         'Built an analytics dashboard to track document usage and engagement.'
       ],
-      status:'', links:[{label:'GitHub ↗',url:'https://github.com/tiyaagarwal/Sagevault'}],
+      status:'', links:[],
       problem:'General-purpose LLMs hallucinate when asked about a company’s own documents — they have no grounding in the actual source material, so answers sound confident but can be wrong.',
       approach:'SageVault is a MERN platform with a Retrieval-Augmented Generation pipeline: uploaded documents are chunked, embedded, and indexed in FAISS; at query time the most relevant chunks are retrieved and passed to Gemini so every answer is grounded in real source text.',
       outcome:'Chatbot responses stay anchored to the user’s documents, reducing hallucinations, with JWT-secured upload/retrieval APIs and an analytics dashboard tracking document usage.'
-    },
-    {
-      id:'tradeforge', num:'08', size:'third', cats:['backend'],
-      cat:'Backend · Python', name:'TradeForge',
-      tagline:'CLI trading bot · 5 order types',
-      impact:'A Python CLI trading bot for the Binance Spot API implementing 5 order/execution types — market, limit, stop-limit, OCO (linked take-profit + stop-loss), and a TWAP strategy that splits a large order into 10 time-spaced slices.',
-      metrics:[['5','order/exec types'],['TWAP','10-slice execution']],
-      stack:['Python','Binance API','argparse'],
-      points:[
-        'Implemented OCO orders (a linked take-profit and stop-loss pair) and a TWAP execution algorithm that splits large orders into 10 evenly time-spaced slices to reduce market impact, beyond basic market/limit orders.',
-        'Structured-logged every order attempt and API error to file for auditability — including a known testnet-side rejection of the STOP_LIMIT type that the implementation handles correctly but the sandbox API doesn’t support, documented rather than hidden.'
-      ],
-      status:'Built against the Binance Spot Testnet.', links:[{label:'GitHub ↗',url:'https://github.com/tiyaagarwal/TradeForge'}]
     },
     {
       id:'anemia', num:'09', size:'third', cats:['ai'],
@@ -1105,20 +1259,39 @@ const PROJECTS = [
         'Reached 99.6% held-out accuracy / 99.5% macro-F1 on data cleaned from 1,281 to 1,200 records, with a documented data-quality audit (duplicate removal, implausible-value checks, and a decision-tree-stump leakage check).',
         'Paired each prediction with a SHAP-based per-prediction explanation in the deployed Flask app, so a prediction’s reasoning is inspectable.'
       ],
-      status:'A machine-learning prediction project — not a diagnostic tool.', links:[{label:'GitHub ↗',url:'https://github.com/tiyaagarwal/Anemia-Sense'}]
+      status:'A machine-learning prediction project — not a diagnostic tool.', links:[]
     },
     {
-      id:'krt', num:'10', size:'third', cats:['full'],
-      cat:'Frontend Development', name:'KRT-Airways',
-      tagline:'8-page airline booking flow',
-      impact:'A framework-free front-end airline booking flow across 8 pages (login, signup, search, flights, seat map, passenger details, payment, confirmation), procedurally generating flights over a 5-city, 2-airline route network.',
-      metrics:[['8','pages'],['5-city','route network'],['6-row','seat map']],
-      stack:['JavaScript','HTML / CSS','localStorage'],
+      id:'resumetailor', num:'10', size:'third', cats:['genai','full'],
+      cat:'Generative AI · Full Stack', name:'ResumeTailor AI',
+      tagline:'Truthful one-page resumes tailored to each job',
+      impact:'Upload one master resume and get a tailored, ATS-friendly, exactly-one-page resume for every job description. The AI may reword, select and reorder, but it structurally cannot invent a skill, employer or metric.',
+      metrics:[],
+      stack:['TypeScript','React','Express','Node.js','LaTeX','Claude API','pdf-lib'],
       points:[
-        'Procedurally generated flights and pricing across 5 cities and 2 airlines with a 6-row generated seat grid (randomly pre-booked seats) and a simulated payment step.',
-        'Carried booking state across all 8 pages purely through localStorage, with regex-based client-side validation for email, phone, password strength, and card fields at each step before advancing.'
+        'Scores every resume item against the job description on skill overlap, keyword overlap, semantic similarity, title relevance and recency, then selects and orders content from those scores.',
+        'An independent validator re-checks every AI-rewritten bullet against its source text and reverts anything that adds a fact; without an API key, a deterministic engine still produces a valid, truthful resume.',
+        'Renders a fixed Jake’s Resume LaTeX template and loops render → page count → optimise until the PDF is exactly one page, trimming low-relevance content before touching spacing or font size.',
+        'Checks the compiled PDF’s real link annotations (email, LinkedIn, GitHub, portfolio, project URLs) before a generation counts as complete.'
       ],
-      status:'A frontend-only simulation — no backend, focused on interaction and state design.', links:[{label:'GitHub ↗',url:'https://github.com/tiyaagarwal/KRT-Airways'}]
+      status:'The parsing, matching, LaTeX rendering, one-page optimisation and link validation were run against real fixture files; the web app is a local-first build.',
+      links:[]
+    },
+    {
+      id:'factlayer', num:'11', size:'third', cats:['genai','backend'],
+      cat:'Generative AI · Document Intelligence', name:'Fact Knowledge Layer',
+      tagline:'Grounded facts from PDFs, and how they relate',
+      impact:'Extracts checkable facts from PDFs, grounds every one to the exact words on the exact page, and works out how facts across documents relate: corroborating, genuinely contradicting, or only appearing to conflict because they cover different periods, units or scopes.',
+      metrics:[],
+      stack:['Python','FastAPI','SQLAlchemy','pdfplumber','React','TypeScript','Claude API'],
+      points:[
+        'Layout-aware ingestion works out the column structure of each region of each page, so two-column text is not interleaved and tables are not shredded.',
+        'Cheap deterministic signals choose the passages worth reading, so a 100-page filing costs a bounded number of model calls.',
+        'A fact is kept only if its quoted evidence is found in the source text; grounding returns the page, character span and line-level boxes that the UI draws around the words.',
+        'Normalises values, units and periods (₹8,142 Cr against 81,415.38 million; FY24 against “year ended March 31, 2024”) before comparing facts and explaining each relationship.'
+      ],
+      status:'Built for the Superjoin VIT 2026 engineering intern assignment.',
+      links:[]
     },
     {
       id:'smanalyser', num:'11', size:'third', cats:['ai','full'],
@@ -1132,24 +1305,38 @@ const PROJECTS = [
         'Wrote a rule-based analysis engine that scores engagement from hook strength, readability (Flesch), CTA/hashtag/emoji presence, and scannability, and generates a genuinely different rewrite per input rather than a template.',
         'Added an optional Claude API path (same JSON output shape) that falls back to the rule-based engine automatically on any failure; frontend renders either path identically via two clean /api endpoints.'
       ],
-      status:'', links:[{label:'GitHub ↗',url:'https://github.com/tiyaagarwal/social-media-content-analyzer'},{label:'Live demo ↗',url:'https://social-media-content-analyzer-p37j.onrender.com'}],
+      status:'', links:[],
       problem:'Writing a social post that actually performs is guesswork — you can\\u2019t easily tell before posting whether the hook lands, whether it\\u2019s readable, or what\\u2019s missing. And drafts often live as screenshots or PDFs, not editable text.',
       approach:'A Flask app that ingests PDFs or images, extracts text (embedded layer first, OCR fallback for scans/screenshots), then scores and rewrites the post from its actual signals — with an optional Claude-backed path that degrades gracefully to the offline engine.',
       outcome:'A live, deployed tool that turns any post draft into an editorial report — engagement score, tone, readability, strengths/fixes, a real rewrite, alternative hooks, CTAs, and keyword-derived hashtags — backed by a 23-test suite covering extraction, OCR fallback, and all endpoints.'
     },
     {
-      id:'astrodrift', num:'12', size:'third', cats:['full'],
-      cat:'Frontend · Game Dev', name:'AstroDrift',
-      tagline:'Browser space-shooter (Canvas API)',
-      impact:'A dependency-free browser arcade game built with vanilla JavaScript and the Canvas API — navigate a spacecraft through an ever-denser asteroid field, shoot rocks apart, grab power-ups, and survive escalating waves.',
-      metrics:[['0','dependencies'],['3-layer','parallax stars']],
-      stack:['JavaScript','Canvas API','HTML5','CSS3','LocalStorage','ES Modules'],
+      id:'tradeforge', num:'08', size:'third', cats:['backend'],
+      cat:'Backend · Python', name:'TradeForge',
+      tagline:'CLI trading bot · 5 order types',
+      impact:'A Python CLI trading bot for the Binance Spot API implementing 5 order/execution types — market, limit, stop-limit, OCO (linked take-profit + stop-loss), and a TWAP strategy that splits a large order into 10 time-spaced slices.',
+      metrics:[['5','order/exec types'],['TWAP','10-slice execution']],
+      stack:['Python','Binance API','argparse'],
       points:[
-        'Wave-progression game loop where large asteroids split into medium then small, with a particle system for thruster exhaust, explosions, and power-up sparkles.',
-        'Power-ups (shield, rapid fire, extra life), a three-layer parallax star field that reacts to ship velocity, and a live HUD for score, waves, lives, and timers.',
-        'Persistent high score via LocalStorage and auto-appearing touch controls on mobile — no build step, no dependencies, structured into modular ES files (player, asteroids, particles, stars, HUD).'
+        'Implemented OCO orders (a linked take-profit and stop-loss pair) and a TWAP execution algorithm that splits large orders into 10 evenly time-spaced slices to reduce market impact, beyond basic market/limit orders.',
+        'Structured-logged every order attempt and API error to file for auditability — including a known testnet-side rejection of the STOP_LIMIT type that the implementation handles correctly but the sandbox API doesn’t support, documented rather than hidden.'
       ],
-      status:'', links:[{label:'GitHub ↗',url:'https://github.com/tiyaagarwal/AstroDrift'}]
+      status:'Built against the Binance Spot Testnet.', links:[]
+    },
+    {
+      id:'dagcache', num:'14', size:'third', cats:['backend'],
+      cat:'Build Systems · Python', name:'dagcache',
+      tagline:'Content-addressed incremental task runner · in progress',
+      impact:'A small Bazel-style core in standard-library Python. Tasks form a Merkle-fingerprinted DAG, so changing one input invalidates exactly its dependents, and cached outputs are restored from a content-addressed store instead of being rebuilt.',
+      metrics:[],
+      stack:['Python 3.11+','SHA-256','Merkle DAG','pytest'],
+      points:[
+        'Fingerprints each task from its command, environment, input digests and dependency fingerprints, which makes the task graph a Merkle tree.',
+        'Content-addressed store with atomic, deduplicated writes; an action cache maps fingerprints to output manifests, and a corrupt blob is treated as a cache miss.',
+        'Config parsing, cycle detection with a readable path, and the subprocess task runner are built; the parallel scheduler, hermetic sandbox and remote cache come next.'
+      ],
+      status:'Work in progress: foundations, storage and the task runner are done; parallel scheduling, hermetic sandboxing and the remote cache are planned.',
+      links:[]
     }
   ];
 const $ = (s, r = document) => r.querySelector(s);
@@ -1288,7 +1475,7 @@ const defaultWhat = what.innerHTML;
 })();
 
 /* ================= about units ================= */
-$('#uProjects').innerHTML = Array.from({length:8}, (_,i) => `<span class="u" style="transition-delay:${i*60}ms"></span>`).join('') + `<span class="u plus" style="transition-delay:480ms">+</span>`;
+$('#uProjects').innerHTML = Array.from({length:12}, (_,i) => `<span class="u" style="transition-delay:${i*50}ms"></span>`).join('') + `<span class="u plus" style="transition-delay:600ms">+</span>`;
 $('#uDsa').innerHTML = Array.from({length:200}, (_,i) => `<i style="transition-delay:${(i%25)*14 + Math.floor(i/25)*30}ms"></i>`).join('');
 $('#uHack').innerHTML = Array.from({length:4}, (_,i) => `<span class="dia" style="transition-delay:${i*110}ms"></span>`).join('');
 
@@ -1409,20 +1596,69 @@ const PV = {
     });
     return svgWrap(640,290,s);
   },
+  fedcb(){
+    // real per-hospital results from the paper's repository (pipeline/results/main_200_rounds),
+    // hospitals ordered by training patients: [code, Dice FedAvg, Dice CBWA, weight FedAvg, weight CBWA]
+    const H = [['ST',.692,.798,.235,.149],['SE',.768,.901,.171,.159],['CG',.733,.830,.107,.062],['UT',.740,.858,.092,.079],['IN',.678,.780,.083,.097],['CP',.598,.656,.069,.055],['TO',.632,.726,.064,.058],['GO',.716,.831,.056,.048],['PH',.730,.854,.038,.075],['DY',.475,.555,.019,.039],['NY',.735,.874,.018,.067],['DU',.660,.812,.017,.056],['BO',.697,.847,.013,.010],['CH',.219,.258,.008,.012],['TM',.718,.833,.008,.017],['KC',.780,.892,.001,.017]];
+    const X = [['AU',.699,.801],['TK',.623,.759]];
+    const G = '#3FBF8F', yD = d => 212 - (d - .2) / .75 * 164;
+    let s = T(14,22,'SEGMENTATION DICE · ROUND 200');
+    s += `<circle cx="508" cy="18" r="3.5" fill="#4A515B"/>` + T(516,22,'FEDAVG') + `<circle cx="584" cy="18" r="4.5" fill="${G}"/>` + T(593,22,'CBWA','pv-t',`style="fill:${G}"`);
+    [.4,.6,.8].forEach(v => { s += `<line x1="40" y1="${yD(v)}" x2="666" y2="${yD(v)}" stroke="#1C222A" stroke-dasharray="2 4"/>` + T(14,yD(v)+4,v.toFixed(1)); });
+    s += `<line x1="560" y1="40" x2="560" y2="240" stroke="#2A313B" stroke-dasharray="3 4"/>` + T(608,44,'OUTSIDE','pv-t','text-anchor="middle"');
+    const col = (x, [k,a,b], i) => `<line class="draw" style="animation-delay:${(i*.05).toFixed(2)}s" pathLength="1" x1="${x}" y1="${yD(a).toFixed(1)}" x2="${x}" y2="${yD(b).toFixed(1)}" stroke="${G}" stroke-opacity=".55" stroke-width="2"/>`
+      + `<circle cx="${x}" cy="${yD(a).toFixed(1)}" r="3.5" fill="#4A515B"/><circle cx="${x}" cy="${yD(b).toFixed(1)}" r="4.5" fill="${G}"/>` + T(x,234,k,'pv-t','text-anchor="middle"');
+    H.forEach((h,i) => { s += col(62 + i*31, h, i); });
+    X.forEach((h,i) => { s += col(590 + i*36, h, 16 + i); });
+    s += T(14,270,'AGGREGATION WEIGHT PER HOSPITAL') + T(666,270,'FEDAVG · CBWA','pv-t','text-anchor="end"');
+    s += `<line x1="40" y1="340" x2="540" y2="340" class="pv-ln"/>`;
+    H.forEach(([k,,,wa,wc],i) => { const x = 62 + i*31, ha = wa/.235*58, hc = wc/.235*58;
+      s += `<rect class="grow b" style="animation-delay:${(i*.04).toFixed(2)}s" x="${x-6}" y="${(340-ha).toFixed(1)}" width="5" height="${Math.max(ha,.8).toFixed(1)}" rx="1" fill="#4A515B"/>`
+        + `<rect class="grow b" style="animation-delay:${(.1+i*.04).toFixed(2)}s" x="${x+1}" y="${(340-hc).toFixed(1)}" width="5" height="${hc.toFixed(1)}" rx="1" fill="${G}"/>`; });
+    s += T(608,326,'TEST ONLY','pv-t','text-anchor="middle"');
+    s += T(14,372,'CBWA HIGHER DICE AT 16 / 16 HOSPITALS · WILCOXON P < 0.0001','pv-t',`style="fill:${G}"`);
+    return svgWrap(680,384,s);
+  },
+  raftsim(){
+    const V = '#A493FF', C = [150,150], R = 92;
+    const P = [-90,-18,54,126,198].map(a => [C[0] + R*Math.cos(a*Math.PI/180), C[1] + R*Math.sin(a*Math.PI/180)]);
+    let s = T(14,22,'5-NODE CLUSTER · ONE SEED');
+    // the leader replicates to the majority side; the partition cuts S4 and S5 off
+    [1,2].forEach(i => { s += `<line x1="${P[0][0]}" y1="${P[0][1]}" x2="${P[i][0].toFixed(1)}" y2="${P[i][1].toFixed(1)}" stroke="#3A4250"/><line class="flow" x1="${P[0][0]}" y1="${P[0][1]}" x2="${P[i][0].toFixed(1)}" y2="${P[i][1].toFixed(1)}" stroke="${V}" stroke-opacity=".7"/>`; });
+    [3,4].forEach(i => { s += `<line x1="${P[0][0]}" y1="${P[0][1]}" x2="${P[i][0].toFixed(1)}" y2="${P[i][1].toFixed(1)}" stroke="#2A313B" stroke-dasharray="2 5"/>`; });
+    s += `<path d="M118 34 L128 92 L122 120 L138 168 L132 214 L152 278" fill="none" stroke="#FF7A59" stroke-width="1.4" stroke-dasharray="5 4"/>` + T(40,286,'PARTITION','pv-t','style="fill:#FF7A59"');
+    P.forEach(([x,y],i) => {
+      const lead = i === 0, cut = i >= 3;
+      s += (lead ? `<circle class="pulse" cx="${x}" cy="${y}" r="20" fill="${V}" opacity=".16"/>` : '')
+        + `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" fill="${lead ? '#1E1938' : '#12161C'}" stroke="${lead ? V : cut ? '#4A515B' : '#3A4250'}"${cut ? ' stroke-dasharray="3 3"' : ''}/>`
+        + T(x.toFixed(1), (y+4).toFixed(1), 'S'+(i+1), 'pv-v', `text-anchor="middle"${lead ? ` style="fill:${V}"` : cut ? ' style="fill:#4A515B"' : ''}`);
+    });
+    s += T(P[0][0]+24, P[0][1]-12, 'LEADER · TERM 7', 'pv-t', `style="fill:${V}"`) + T(28,256,'NO QUORUM');
+    s += `<rect x="296" y="40" width="330" height="214" rx="12" fill="#090B0E" stroke="#2A313B"/>`;
+    s += T(314,66,'$ npm run fuzz -- --seeds 10000','pv-v','style="fill:#80858E"') + T(314,92,'10,000 seeds · 10,000 passed · 0 failed','pv-v','style="fill:#3FBF8F"');
+    [['leader terms','76,977'],['committed entries','1,387,423'],['crashes injected','62,126'],['partitions','57,828'],['ops checked linearizable','924,705']].forEach(([k,v],i) => {
+      const y = 124 + i*24; s += T(314,y,k.toUpperCase()) + T(608,y,v,'pv-v','text-anchor="end"');
+    });
+    s += T(14,320,'CHECKED AS EVENTS HAPPEN: ELECTION SAFETY · LOG MATCHING · LEADER COMPLETENESS · LINEARIZABILITY');
+    return svgWrap(640,330,s);
+  },
 };
 
 /* ================= project cards ================= */
 const FEATURE = [
-  {id:'rootpilot', cls:'c-12 feat', hue:'var(--blue-hi)', kicker:'01 <em>/</em> Flagship · AIOps observability', cap:'Fig. 1 — Schematic, not a screenshot · telemetry → queue → z-score → incident → copilot'},
-  {id:'mockmate', cls:'c-6', hue:'var(--amber)', kicker:'02 <em>/</em> AI interview platform', cap:'Fig. 2 — record → S3 → Vertex AI → scored feedback'},
-  {id:'sagevault', cls:'c-6', hue:'var(--emerald)', kicker:'03 <em>/</em> Knowledge management · RAG', cap:'Fig. 3 — upload → chunk → embed → retrieve → cite'},
-  {id:'raglean', cls:'c-7', hue:'var(--cyan)', kicker:'04 <em>/</em> RAG infrastructure', cap:'Fig. 4 — reported eval · 27-query benchmark · simulated provider'},
-  {id:'repguard', cls:'c-5', hue:'var(--violet)', kicker:'05 <em>/</em> Wearable · on-device ML', cap:'Fig. 5 — 50 Hz gyro → per-rep verdict, no ML runtime'},
-  {id:'anemia', cls:'c-5', hue:'var(--rose)', kicker:'06 <em>/</em> Explainable ML · healthcare', cap:'Fig. 6 — illustrative SHAP explanation for one prediction'},
-  {id:'notevault', cls:'c-7', hue:'var(--coral)', kicker:'07 <em>/</em> Application security · VAPT', cap:'Fig. 7 — every critical & high finding fixed, then retested'},
+  {id:'fedcb', cls:'c-12 feat', hue:'var(--emerald)', kicker:'01 <em>/</em> Flagship · Federated learning research', cap:'Fig. 1 — Real results, not a schematic · tumor segmentation Dice per hospital, and the weight each method gave each hospital'},
+  {id:'rootpilot', cls:'c-7', hue:'var(--blue-hi)', kicker:'02 <em>/</em> AIOps observability', cap:'Fig. 2 — Schematic, not a screenshot · telemetry → queue → z-score → incident → copilot'},
+  {id:'raglean', cls:'c-5', hue:'var(--cyan)', kicker:'03 <em>/</em> RAG infrastructure', cap:'Fig. 3 — reported eval · 27-query benchmark · simulated provider'},
+  {id:'mockmate', cls:'c-5', hue:'var(--amber)', kicker:'04 <em>/</em> AI interview platform', cap:'Fig. 4 — record → S3 → Vertex AI → scored feedback'},
+  {id:'notevault', cls:'c-7', hue:'var(--coral)', kicker:'05 <em>/</em> Application security · VAPT', cap:'Fig. 5 — every critical & high finding fixed, then retested'},
+  {id:'raftsim', cls:'c-7', hue:'var(--violet)', kicker:'06 <em>/</em> Distributed systems · consensus', cap:'Fig. 6 — schematic of one seeded run · numbers from the 10,000-seed fuzz'},
+  {id:'anemia', cls:'c-5', hue:'var(--rose)', kicker:'07 <em>/</em> Explainable ML · healthcare', cap:'Fig. 7 — illustrative SHAP explanation for one prediction'},
+  {id:'sagevault', cls:'c-6', hue:'var(--emerald)', kicker:'08 <em>/</em> Knowledge management · RAG', cap:'Fig. 8 — upload → chunk → embed → retrieve → cite'},
+  {id:'repguard', cls:'c-6', hue:'var(--violet)', kicker:'09 <em>/</em> Wearable · on-device ML', cap:'Fig. 9 — 50 Hz gyro → per-rep verdict, no ML runtime'},
 ];
-const MORE = ['fedcb','smanalyser','tradeforge','krt','astrodrift'];
-const linkHtml = l => `<a class="tlink" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label.replace(/\s*↗\s*$/,''))} ${NE}</a>`;
+const MORE = ['resumetailor','factlayer','smanalyser','tradeforge','dagcache'];
+const linkHtml = l => { const live = /^live/i.test(l.label); return `<a class="tlink${live ? ' live' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener">${live ? '<i class="live-dot" aria-hidden="true"></i>' : ''}${esc(l.label.replace(/\s*↗\s*$/,''))} ${NE}</a>`; };
+const pubHtml = p => p.pub ? `<p class="pub">${esc(p.pub)}</p>` : '';
 const metricsHtml = p => p.metrics && p.metrics.length ? `<div class="metrics">${p.metrics.map(([v,l]) => `<div class="metric"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>` : '';
 $('#pjGrid').innerHTML = FEATURE.map(f => {
   const p = byId[f.id]; if (!p) return '';
@@ -1430,7 +1666,7 @@ $('#pjGrid').innerHTML = FEATURE.map(f => {
   return `<article class="card ${f.cls}" id="p-${p.id}" style="--hue:${f.hue}" data-reveal>
     <figure class="pv">${PV[f.id] ? PV[f.id]() : ''}<figcaption>${esc(f.cap)}</figcaption></figure>
     <div class="c-body">
-      <p class="kicker">${f.kicker}</p>
+      <p class="kicker">${f.kicker}</p>${pubHtml(p)}
       <h3 class="pj-name">${esc(p.name)}</h3>
       <p class="pj-tag">${esc(p.tagline)}</p>
       <p class="pj-desc">${esc(p.impact)}</p>
@@ -1452,7 +1688,7 @@ const openCase = id => {
   const p = byId[id]; if (!p) return;
   $('#caseKicker').textContent = p.cat;
   const blocks = p.problem ? [['Problem',p.problem],['Approach',p.approach],['Outcome',p.outcome]].filter(b => b[1]).map(([h,t]) => `<div class="blk"><h3 class="label">${h}</h3><p>${esc(t)}</p></div>`).join('') : `<div class="blk"><p>${esc(p.impact)}</p></div>`;
-  body.innerHTML = `<h2 id="caseTitle">${esc(p.name)}</h2><p class="pj-tag">${esc(p.tagline)}</p>${metricsHtml(p)}${blocks}`
+  body.innerHTML = `${pubHtml(p)}<h2 id="caseTitle">${esc(p.name)}</h2><p class="pj-tag">${esc(p.tagline)}</p>${metricsHtml(p)}${blocks}`
     + (p.points && p.points.length ? `<div class="blk"><h3 class="label">Key engineering</h3><ul>${p.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : '')
     + `<div class="blk"><h3 class="label">Stack</h3><div class="chips">${p.stack.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div></div>`
     + (p.status ? `<p class="case-status">${esc(p.status)}</p>` : '')
@@ -1460,6 +1696,7 @@ const openCase = id => {
   dlg.showModal(); dlg.scrollTop = 0; document.body.style.overflow = 'hidden';
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-case]'); if (b) { opener = b; openCase(b.dataset.case); } });
+window.__TA = Object.assign(window.__TA || {}, {projects: PROJECTS.map(({id,name,tagline,cat}) => ({id,name,tagline,cat})), openCase: id => { opener = document.activeElement; openCase(id); }});
 $('#caseClose').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 dlg.addEventListener('close', () => { document.body.style.overflow = ''; if (opener) opener.focus(); });
@@ -1490,33 +1727,106 @@ const showSkill = btn => {
 $$('.sk-items button').forEach(b => { b.addEventListener('mouseenter', () => showSkill(b)); b.addEventListener('focus', () => showSkill(b)); b.addEventListener('click', () => showSkill(b)); });
 $('#skList').addEventListener('mouseleave', () => { if (!$('#skList').contains(document.activeElement)) showSkill(null); });
 
-/* ================= github (cached, never shows errors) ================= */
+/* ================= open source: contribution calendar ================= */
 (async () => {
-  const KEY = 'gh:tiyaagarwal:v2', TTL = 6 * 3600e3;
-  const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } };
-  let c = read(), data = c && Date.now() - c.t < TTL ? c.d : null;
-  if (!data) {
-    try {
-      const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
-      const [u, r] = await Promise.all([
-        fetch('https://api.github.com/users/tiyaagarwal', {signal:ctl.signal}),
-        fetch('https://api.github.com/users/tiyaagarwal/repos?sort=pushed&per_page=100', {signal:ctl.signal}),
-      ]);
-      if (!u.ok || !r.ok) throw new Error('unavailable');
-      const user = await u.json(), repos = await r.json();
-      const own = new Set(PROJECTS.flatMap(p => (p.links || []).map(l => l.url.toLowerCase().replace(/\/$/, ''))));
-      const pub = repos.filter(x => !x.fork);
-      data = {repos:user.public_repos, last:pub.length ? pub[0].pushed_at : null, recent:pub.filter(x => own.has(x.html_url.toLowerCase())).slice(0,5).map(x => ({name:x.name, desc:x.description || '', lang:x.language || '', url:x.html_url, pushed:x.pushed_at}))};
-      try { localStorage.setItem(KEY, JSON.stringify({t:Date.now(), d:data})); } catch {}
-    } catch { data = c ? c.d : null; }
+  const card = $('#osCard'), cal = $('#osCal'), tip = $('#osTip');
+  let data;
+  try {
+    const res = await fetch('data/contributions.json', {cache:'no-cache'});
+    if (!res.ok) throw new Error();
+    data = await res.json();
+  } catch {
+    card.hidden = true;
+    $('#osPrs').closest('.os-prs').hidden = true;
+    $('#gh-h').nextElementSibling.innerHTML = 'Everything I build is on <a href="https://github.com/tiyaagarwal" target="_blank" rel="noopener" style="text-decoration:underline">github.com/tiyaagarwal</a>.';
+    return;
   }
-  if (!data || !Array.isArray(data.recent) || !data.recent.length) return; // static pinned list stays
-  const COLORS = {TypeScript:'#3178C6', Python:'#3572A5', Java:'#B07219', JavaScript:'#F1E05A', HTML:'#E34C26', CSS:'#563D7C', 'C++':'#F34B7D', C:'#555555', 'Jupyter Notebook':'#DA5B0B', Shell:'#89E051'};
-  const rtf = new Intl.RelativeTimeFormat('en', {numeric:'auto'});
-  const ago = iso => { const d = (new Date(iso) - Date.now()) / 864e5; return Math.abs(d) < 1 ? 'today' : Math.abs(d) < 30 ? rtf.format(Math.round(d), 'day') : Math.abs(d) < 365 ? rtf.format(Math.round(d/30), 'month') : rtf.format(Math.round(d/365), 'year'); };
-  $('#ghRepos').textContent = data.repos; $('#ghLast').textContent = data.last ? ago(data.last) : '—'; $('#ghNums').hidden = false;
-  $('#ghListLabel').textContent = 'Project repositories · by last push';
-  $('#ghList').innerHTML = data.recent.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span><strong>${esc(x.name)} ${NE}</strong><small>${esc(x.desc || '—')}</small></span><span class="lang"><i style="background:${COLORS[x.lang] || '#4A515B'}"></i>${esc(x.lang || '—')}</span><time datetime="${esc(x.pushed)}">${ago(x.pushed)}</time></a></li>`).join('');
+  const NUM = new Intl.NumberFormat('en');
+  const DAY = new Intl.DateTimeFormat('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
+  const MON = new Intl.DateTimeFormat('en-US', {month:'short', timeZone:'UTC'});
+  const PITCH = 15, LEFT = 34, TOP = 22;
+  const COL = ['#20262F','#2A4BB8','#3D6BFF','#7C97FF','#C9D5FF'], RAD = [1.7,3.3,4.6,5.8,6.9];
+  const dateAt = (start, i) => new Date(Date.parse(start + 'T00:00:00Z') + i * 864e5);
+  // level thresholds from the quartiles of busy days, so one huge day can't flatten the rest
+  const levels = counts => {
+    const busy = counts.filter(c => c > 0).sort((a,b) => a - b);
+    const q = f => busy.length ? busy[Math.min(busy.length - 1, Math.floor(f * busy.length))] : 1;
+    const t = [q(.25), q(.5), q(.75)];
+    return c => c <= 0 ? 0 : c <= t[0] ? 1 : c <= t[1] ? 2 : c <= t[2] ? 3 : 4;
+  };
+  $('#osLegend').innerHTML = [0,1,2,3,4].map(l => `<circle cx="${8 + l*20}" cy="8" r="${RAD[l]}" fill="${COL[l]}"/>`).join('');
+  const stats = r => {
+    let active = 0, run = 0, best = 0, max = 0, maxI = 0;
+    r.counts.forEach((c,i) => { if (c > 0) { active++; run++; best = Math.max(best, run); } else run = 0; if (c > max) { max = c; maxI = i; } });
+    return {active, best, max, maxDay: dateAt(r.start, maxI)};
+  };
+  let current = null;
+  const draw = r => {
+    current = r;
+    const start = new Date(r.start + 'T00:00:00Z'), dow = start.getUTCDay();
+    const weeks = Math.ceil((dow + r.counts.length) / 7);
+    const W = LEFT + weeks * PITCH + 4, H = TOP + 7 * PITCH + 2;
+    const lvl = levels(r.counts);
+    let g = '', lastMonth = -1;
+    for (let w = 0; w < weeks; w++) {
+      const first = Math.max(0, w * 7 - dow), d = dateAt(r.start, first), m = d.getUTCMonth();
+      if (first < r.counts.length && m !== lastMonth && (d.getUTCDate() <= 7 || w === 0)) {
+        if (w < weeks - 2) g += `<text x="${LEFT + w*PITCH}" y="11">${MON.format(d)}</text>`;
+        lastMonth = m;
+      }
+    }
+    [['Mon',1],['Wed',3],['Fri',5]].forEach(([l,row]) => { g += `<text x="0" y="${TOP + row*PITCH + 4}">${l}</text>`; });
+    r.counts.forEach((c,i) => {
+      const k = dow + i, w = Math.floor(k / 7), row = k % 7, l = lvl(c);
+      const cx = LEFT + w*PITCH + PITCH/2, cy = TOP + row*PITCH + PITCH/2 - 4;
+      g += `<circle class="d" data-i="${i}" data-l="${l}" cx="${cx}" cy="${cy}" r="${RAD[l]}" fill="${COL[l]}" style="transition-delay:${reduce ? 0 : Math.round(w*9 + row*6)}ms"/>`;
+    });
+    if (r.key === 'past') { const k = dow + r.counts.length - 1; g += `<circle class="today" cx="${LEFT + Math.floor(k/7)*PITCH + PITCH/2}" cy="${TOP + (k%7)*PITCH + PITCH/2 - 4}" r="7.4"/>`; }
+    cal.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    cal.innerHTML = g;
+    const st = stats(r);
+    cal.setAttribute('aria-label', `GitHub contribution calendar, ${r.label.toLowerCase() === 'past year' ? 'past year' : r.label}: ${NUM.format(r.total)} contributions on ${st.active} days; busiest day ${st.max} on ${DAY.format(st.maxDay)}.`);
+    $('#osStats').innerHTML = [[NUM.format(r.total), 'Contributions'], [st.active, 'Active days'], [st.best + (st.best === 1 ? ' day' : ' days'), 'Longest streak'], [st.max, 'Busiest day · ' + DAY.format(st.maxDay).replace(/^\w+, /,'')]]
+      .map(([b,l]) => `<div><b>${esc(String(b))}</b><span>${esc(l)}</span></div>`).join('');
+    const wrap = $('#osCalWrap'); wrap.scrollLeft = wrap.scrollWidth;
+    if (card.classList.contains('in')) requestAnimationFrame(() => requestAnimationFrame(() => cal.classList.remove('pre')));
+    else cal.classList.add('pre');
+  };
+  // tabs
+  const tabs = $('#osTabs');
+  tabs.innerHTML = data.ranges.map((r,i) => `<button type="button" role="tab" id="ost-${esc(r.key)}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-k="${esc(r.key)}">${esc(r.label)} <b>${NUM.format(r.total)}</b></button>`).join('');
+  const pick = k => { $$('button', tabs).forEach(b => { const on = b.dataset.k === k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }); tip.hidden = true; draw(data.ranges.find(r => r.key === k)); };
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) pick(b.dataset.k); });
+  tabs.addEventListener('keydown', e => {
+    if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    const bs = $$('button', tabs), i = bs.indexOf(document.activeElement); if (i < 0) return;
+    const n = bs[(i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; n.focus(); pick(n.dataset.k);
+  });
+  // tooltip
+  const showTip = el => {
+    const i = +el.dataset.i, c = current.counts[i], d = dateAt(current.start, i);
+    $$('.d.tip', cal).forEach(x => x.classList.remove('tip')); el.classList.add('tip');
+    tip.innerHTML = `<b>${c ? NUM.format(c) + (c === 1 ? ' contribution' : ' contributions') : 'No contributions'}</b> <span>· ${DAY.format(d)}</span>`;
+    const a = el.getBoundingClientRect(), b = card.getBoundingClientRect();
+    tip.style.left = Math.min(b.width - 90, Math.max(90, a.left + a.width/2 - b.left)) + 'px';
+    tip.style.top = (a.top - b.top) + 'px';
+    tip.hidden = false;
+  };
+  cal.addEventListener('pointerover', e => { const el = e.target.closest('.d'); if (el && !card.classList.contains('gaming')) showTip(el); });
+  cal.addEventListener('pointerleave', () => { tip.hidden = true; $$('.d.tip', cal).forEach(x => x.classList.remove('tip')); });
+  draw(data.ranges[0]);
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { requestAnimationFrame(() => cal.classList.remove('pre')); o.disconnect(); } }, {threshold:.2}).observe(cal);
+  // pull requests to other people's repositories
+  const MONTH = new Intl.DateTimeFormat('en-GB', {month:'short', year:'numeric', timeZone:'UTC'});
+  const STATE = {open:'Open · in review', merged:'Merged', closed:'Closed'};
+  $('#osPrs').innerHTML = data.prs.length ? data.prs.map(pr => `<li><a href="${esc(pr.url)}" target="_blank" rel="noopener">
+      <span><strong>${esc(pr.repo)}</strong><small>${esc(pr.about || '')}</small></span>
+      <span class="t">${esc(pr.title)}</span>
+      <span class="loc"><span class="add">+${NUM.format(pr.added)}</span> <span class="del">−${NUM.format(pr.removed)}</span> · ${MONTH.format(new Date(pr.opened + 'T00:00:00Z'))}</span>
+      <span class="st-chip st-${esc(pr.state)}">${STATE[pr.state] || esc(pr.state)}</span></a></li>`).join('')
+    : `<li class="intro" style="padding:18px 0">None yet.</li>`;
+  window.__TA = Object.assign(window.__TA || {}, {calendar: {card, cal, tabs, data, current: () => current}});
+  document.dispatchEvent(new CustomEvent('ta:calendar'));
 })();
 
 /* ================= contact ================= */
@@ -1542,5 +1852,6 @@ form.addEventListener('submit', async e => {
 $$('[data-reveal]').forEach(watch);
 })();
 </script>
+<script src="eggs.js" defer></script>
 </body>
 </html>
