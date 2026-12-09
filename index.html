@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){d.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!sessionStorage.getItem('ta-boot')&&!/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)){d.classList.add('boot-on');window.__bootSafety=setTimeout(function(){d.classList.remove('boot-on')},6000)}}catch(e){}})(document.documentElement)</script>
 
 <style>
 :root{
@@ -445,6 +445,23 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
   .ach li{grid-template-columns:36px minmax(0,1fr)}
   .ach li .label:last-child{grid-column:2}
 }
+/* ---------- boot: the name loads in ---------- */
+.boot{display:none;position:fixed;inset:0;z-index:300;background:var(--bg);transition:background-color .7s var(--ease)}
+.boot-on .boot,.boot.live{display:block}
+html.boot-on{overflow:hidden}
+.boot canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .75s var(--ease) .2s}
+.boot-meta{position:absolute;left:50%;top:calc(50% + 24px);transform:translateX(-50%);width:min(560px,72vw);display:flex;justify-content:space-between;align-items:baseline;gap:16px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);transition:opacity .3s}
+.boot-meta b{font:500 30px/1 var(--display);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.boot-meta b i{font:500 13px/1 var(--mono);color:var(--blue-hi);margin-left:3px;font-style:normal}
+.boot-skip{position:absolute;right:var(--gut);bottom:26px;font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink4);transition:opacity .3s}
+.boot.go .boot-meta,.boot.go .boot-skip{opacity:0}
+.boot.out{background-color:rgba(11,13,16,0);pointer-events:none}
+.boot.out canvas{opacity:0}
+.boot.skip canvas{opacity:0;transition-delay:0s;transition-duration:.3s}
+.boot-on .fade-in{animation-play-state:paused}
+.boot-on .name .ch{animation:none;transform:none;visibility:hidden}
+.name.landed .ch{animation:none;transform:none}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important}
@@ -455,6 +472,11 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
 </style>
 </head>
 <body>
+<div class="boot" id="boot" aria-hidden="true">
+  <canvas></canvas>
+  <div class="boot-meta"><span data-w>RAG pipelines</span><b><span data-n>000</span><i>%</i></b></div>
+  <span class="boot-skip">Tap or press any key to skip</span>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
@@ -753,6 +775,181 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
   <div class="case-body" id="caseBody"></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* Boot: a dotted progress bar loads, then its dots fly into the hero name and the page appears around it.
+   Runs once per session; skipped for reduced motion, deep links, scrolled reloads and hidden tabs. */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const el = document.getElementById('boot');
+  if (!el) return;
+  if (!root.classList.contains('boot-on')) { el.remove(); return; }
+  clearTimeout(window.__bootSafety);
+  const h1 = document.getElementById('hero-name');
+  const cv = el.querySelector('canvas');
+  const ctx = cv.getContext('2d');
+  const numEl = el.querySelector('[data-n]');
+  const wordEl = el.querySelector('[data-w]');
+  const WORDS = ['RAG pipelines', 'LLM tools', 'REST APIs', 'AIOps', 'On-device ML'];
+  const LOAD = 1350, FLY = 1150, SPREAD = 0.34;
+  const ink = '#F2EEE8', blue = '#8DA6FF', blueHot = '#3D6BFF', track = '#1C222A';
+  const outQuart = (t) => 1 - Math.pow(1 - t, 4);
+  const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let W = 0, H = 0, parts = [], ready = false, raf = 0, ended = false;
+  let t0 = performance.now(), flyAt = 0, shown = 0;
+
+  function size() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  const bar = () => { const w = Math.min(560, W * 0.72); return { x: (W - w) / 2, y: H / 2, w }; };
+
+  // Draw the real heading's letters where the page will put them, then sample the ink as dots.
+  function targets() {
+    const cs = getComputedStyle(h1);
+    const fs = parseFloat(cs.fontSize);
+    const off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    const o = off.getContext('2d', { willReadFrequently: true });
+    o.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+    o.fillStyle = '#fff';
+    o.textBaseline = 'alphabetic';
+    h1.querySelectorAll('.ln').forEach((ln) => {
+      const probe = document.createElement('span');
+      probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+      ln.appendChild(probe);
+      const base = probe.getBoundingClientRect().top;
+      probe.remove();
+      ln.querySelectorAll('.ch').forEach((ch) => o.fillText(ch.textContent, ch.getBoundingClientRect().left, base));
+    });
+    const step = Math.max(3, Math.min(7, Math.round(fs / 24)));
+    const data = o.getImageData(0, 0, W, H).data;
+    const pts = [];
+    for (let y = 0; y < H; y += step) {
+      for (let x = 0; x < W; x += step) if (data[(y * W + x) * 4 + 3] > 140) pts.push([x, y]);
+    }
+    return { pts, step };
+  }
+
+  function build() {
+    if (ended) return;
+    const { pts, step } = targets();
+    if (pts.length < 40) { finish(true); return; }
+    pts.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const b = bar();
+    const n = pts.length;
+    parts = pts.map(([tx, ty], i) => {
+      const f = i / (n - 1);
+      return {
+        sx: b.x + f * b.w, sy: b.y + (Math.random() - 0.5) * 7,
+        tx, ty, f,
+        d: f * SPREAD * 0.7 + Math.random() * SPREAD * 0.3,
+        k: (Math.random() - 0.5) * 2,
+        c: Math.random() < 0.1,
+        s: step * 0.64,
+      };
+    });
+    ready = true;
+  }
+
+  function frame(now) {
+    if (ended) return;
+    const e = now - t0;
+    ctx.clearRect(0, 0, W, H);
+    const b = bar();
+
+    if (!flyAt) {
+      // loading: the bar fills with dots; hold just short of the end until the targets exist
+      let p = outQuart(Math.min(1, e / LOAD));
+      if (!ready) p = Math.min(p, 0.92);
+      if (Math.round(p * 100) !== shown) {
+        shown = Math.round(p * 100);
+        numEl.textContent = String(shown).padStart(3, '0');
+        wordEl.textContent = p >= 1 ? 'Tiya Agarwal' : WORDS[Math.min(WORDS.length - 1, Math.floor(p * WORDS.length))];
+      }
+      ctx.fillStyle = track;
+      ctx.fillRect(b.x, b.y - 0.5, b.w, 1);
+      for (let i = 0; i < parts.length; i++) {
+        const q = parts[i];
+        if (q.f > p) break;
+        ctx.fillStyle = q.c ? blue : ink;
+        ctx.globalAlpha = 0.55 + 0.45 * Math.sin(now / 240 + i);
+        ctx.fillRect(q.sx, q.sy + Math.sin(now / 180 + i * 0.7), 1.6, 1.6);
+      }
+      ctx.globalAlpha = 1;
+      const hx = b.x + p * b.w;
+      ctx.fillStyle = blueHot;
+      ctx.beginPath(); ctx.arc(hx, b.y, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 0.25;
+      ctx.beginPath(); ctx.arc(hx, b.y, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+      if (p >= 1 && ready) { flyAt = now; el.classList.add('go'); }
+    } else {
+      // the pop: every dot flies on a slight curve into the letters
+      const u = (now - flyAt) / FLY;
+      let landed = true;
+      for (let i = 0; i < parts.length; i++) {
+        const q = parts[i];
+        const l = Math.max(0, Math.min(1, (u - q.d) / (1 - SPREAD)));
+        if (l < 1) landed = false;
+        const m = inOut(l);
+        const mx = (q.sx + q.tx) / 2 + q.k * 40, my = (q.sy + q.ty) / 2 - 90 - Math.abs(q.k) * 70;
+        const x = (1 - m) * (1 - m) * q.sx + 2 * (1 - m) * m * mx + m * m * q.tx;
+        const y = (1 - m) * (1 - m) * q.sy + 2 * (1 - m) * m * my + m * m * q.ty;
+        const s = 1.6 + (q.s - 1.6) * m;
+        ctx.fillStyle = q.c && m < 0.98 ? blue : ink;
+        ctx.fillRect(x - s / 2, y - s / 2, s, s);
+      }
+      if (landed) { handoff(); return; }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  // The dots sit exactly on the heading: reveal the page under them, then let them fade.
+  function handoff() {
+    h1.classList.add('landed');
+    el.classList.add('live', 'out');
+    root.classList.remove('boot-on');
+    try { sessionStorage.setItem('ta-boot', '1'); } catch (_) {}
+    ended = true;
+    detach();
+    setTimeout(() => el.remove(), 1000);
+  }
+
+  function finish(instant) {
+    if (ended) return;
+    ended = true;
+    cancelAnimationFrame(raf);
+    detach();
+    h1.classList.add('landed');
+    try { sessionStorage.setItem('ta-boot', '1'); } catch (_) {}
+    if (instant) { root.classList.remove('boot-on'); el.remove(); return; }
+    el.classList.add('live', 'out', 'skip');
+    root.classList.remove('boot-on');
+    setTimeout(() => el.remove(), 600);
+  }
+
+  const skip = () => finish(false);
+  // phones resize when the address bar slides; only a real width change ends the intro
+  const onResize = () => { if (innerWidth !== W) finish(false); };
+  const evs = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+  function detach() { evs.forEach((ev) => removeEventListener(ev, skip)); removeEventListener('resize', onResize); }
+
+  // never watched (background tab, scrolled reload): bow out without marking the intro as seen
+  if (document.hidden || scrollY > 40 || !h1) { root.classList.remove('boot-on'); el.remove(); return; }
+  size();
+  evs.forEach((ev) => addEventListener(ev, skip, { passive: true }));
+  addEventListener('resize', onResize, { passive: true });
+  window.__bootSafety = setTimeout(() => finish(true), 7000);
+  const font = getComputedStyle(h1).fontFamily.split(',')[0];
+  const wait = document.fonts && document.fonts.load ? document.fonts.load(`600 100px ${font}`) : Promise.resolve();
+  Promise.race([wait, new Promise((r) => setTimeout(r, 1500))]).then(build, build);
+  raf = requestAnimationFrame(frame);
+})();
+</script>
 
 <script>
 (() => {
