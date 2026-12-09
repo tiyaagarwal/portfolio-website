@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-<script>(function(d){d.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!sessionStorage.getItem('ta-boot')&&!/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)){d.classList.add('boot-on');window.__bootSafety=setTimeout(function(){d.classList.remove('boot-on')},6000)}}catch(e){}})(document.documentElement)</script>
+<script>(function(d){d.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)){d.classList.add('boot-on');window.__bootSafety=setTimeout(function(){d.classList.remove('boot-on')},6000)}}catch(e){}})(document.documentElement)</script>
 
 <style>
 :root{
@@ -633,6 +633,8 @@ html.boot-on{overflow:hidden}
 .boot-on .name{animation:none;opacity:0}
 .boot-cv{position:fixed;inset:0;z-index:300;width:100%;height:100%;pointer-events:none;transition:opacity .35s}
 .boot-cv.out{opacity:0}
+.name.forming{animation:none;opacity:0}
+.name.landed{animation:none;opacity:1}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -726,7 +728,7 @@ html.boot-on{overflow:hidden}
       </div>
       <div data-reveal>
         <figure class="portrait">
-          <div class="frame"><img src="profile.jpg" width="600" height="600" alt="Portrait of Tiya Agarwal in a red saree at an evening event on campus" loading="lazy" decoding="async"></div>
+          <div class="frame"><img src="profile.jpg" width="600" height="600" alt="Portrait of Tiya Agarwal" loading="lazy" decoding="async"></div>
           <figcaption class="label">Tiya Agarwal · Vellore, India</figcaption>
         </figure>
         <dl class="now">
@@ -966,16 +968,15 @@ html.boot-on{overflow:hidden}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* Intro: the name pops in big in the middle of the screen, holds, then breaks into small pieces that fly apart
-   while the page loads underneath. Runs once per session; skipped for reduced motion, deep links, scrolled reloads
-   and hidden tabs. Any key or tap skips it. */
+/* Intro, on every load: the name pops in big in the middle of the screen, breaks into small pieces that scatter,
+   then the pieces fly back together into the heading while the page loads around it.
+   Skipped for reduced motion, deep links, scrolled reloads and hidden tabs. Any key, tap or scroll skips it. */
 (() => {
   'use strict';
   const root = document.documentElement;
   if (!root.classList.contains('boot-on')) return;
   clearTimeout(window.__bootSafety);
   const h1 = document.getElementById('hero-name');
-  // never watched (background tab, scrolled reload): bow out without marking the intro as seen
   if (!h1 || document.hidden || scrollY > 40) { root.classList.remove('boot-on'); return; }
   const cv = document.createElement('canvas');
   cv.className = 'boot-cv'; cv.setAttribute('aria-hidden', 'true');
@@ -983,33 +984,35 @@ html.boot-on{overflow:hidden}
   const ctx = cv.getContext('2d');
   const dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-  const POP = 650, HOLD = 800, CRACK = 220;
-  let raf = 0, ended = false, revealed = false, off = null, pieces = [], st = 6, cx = W / 2, cy = H / 2, t0 = 0;
+  const POP = 650, HOLD = 600, CRACK = 200, SCATTER = 750, GATHER = 900;
+  let raf = 0, ended = false, gathering = false, off = null, pieces = [], st = 6, s = 1, ox = 0, oy = 0, L0 = 0, T0 = 0, t0 = 0;
   const evs = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
   const detach = () => { evs.forEach(ev => removeEventListener(ev, finish)); removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onHide); };
-  const reveal = () => { if (revealed) return; revealed = true; root.classList.remove('boot-on'); };
   function finish() {
     if (ended) return;
     ended = true;
     cancelAnimationFrame(raf); clearTimeout(window.__bootSafety); detach();
-    try { sessionStorage.setItem('ta-boot', '1'); } catch (_) {}
-    reveal();
+    h1.classList.remove('forming'); h1.classList.add('landed');
+    root.classList.remove('boot-on');
     cv.classList.add('out');
     setTimeout(() => cv.remove(), 400);
   }
   function onResize() { if (innerWidth !== W) finish(); }
   function onHide() { if (document.hidden) finish(); }
+  const box = () => {
+    let L = Infinity, T = Infinity, R = -Infinity, B = -Infinity;
+    h1.querySelectorAll('.ch').forEach(c => { const b = c.getBoundingClientRect(); L = Math.min(L, b.left); T = Math.min(T, b.top); R = Math.max(R, b.right); B = Math.max(B, b.bottom); });
+    return {L, T, w: R - L, h: B - T};
+  };
 
   // Draw the name big, glyph for glyph where the heading puts it, then cut that drawing into small square pieces.
   function build() {
     if (ended) return;
-    const chs = [...h1.querySelectorAll('.ch')];
-    let L = Infinity, T = Infinity, R = -Infinity, B = -Infinity;
-    chs.forEach(c => { const b = c.getBoundingClientRect(); L = Math.min(L, b.left); T = Math.min(T, b.top); R = Math.max(R, b.right); B = Math.max(B, b.bottom); });
-    const w = R - L, h = B - T;
+    const {L, T, w, h} = box();
     if (!(w > 0 && h > 0)) { finish(); return; }
-    const s = Math.max(1, Math.min(W * .86 / w, H * .6 / h));
-    const ox = W / 2 - w * s / 2, oy = H / 2 - h * s / 2;
+    L0 = L; T0 = T;
+    s = Math.max(1, Math.min(W * .86 / w, H * .6 / h));
+    ox = W / 2 - w * s / 2; oy = H / 2 - h * s / 2;
     const cs = getComputedStyle(h1), fs = parseFloat(cs.fontSize) * s;
     off = document.createElement('canvas'); off.width = cv.width; off.height = cv.height;
     const o = off.getContext('2d', {willReadFrequently: true});
@@ -1021,12 +1024,10 @@ html.boot-on{overflow:hidden}
       ln.appendChild(probe); const base = probe.getBoundingClientRect().top; probe.remove();
       ln.querySelectorAll('.ch').forEach(ch => o.fillText(ch.textContent, ox + (ch.getBoundingClientRect().left - L) * s, oy + (base - T) * s));
     });
-    // pieces: every small square of the drawing that has ink in it
     st = Math.max(4, Math.round(fs / 30));
     const px = o.getImageData(0, 0, off.width, off.height).data, OW = off.width, OH = off.height;
     const x0 = Math.floor(ox - st), x1 = Math.ceil(ox + w * s + st), y0 = Math.floor(oy - st), y1 = Math.ceil(oy + h * s + st);
-    const far = Math.hypot(w * s, h * s) / 2, speed = Math.min(1, W / 1280) * .6 + .4;
-    cx = W / 2; cy = H / 2;
+    const cx = W / 2, cy = H / 2, far = Math.hypot(w * s, h * s) / 2, reach = Math.min(W, H) * .38;
     for (let y = y0; y < y1; y += st) for (let x = x0; x < x1; x += st) {
       let a = 0;
       for (const [u, v] of [[.5, .5], [.15, .15], [.85, .15], [.15, .85], [.85, .85]]) {
@@ -1035,9 +1036,9 @@ html.boot-on{overflow:hidden}
       }
       if (a < 30) continue;
       const mx = x + st / 2, my = y + st / 2, d = Math.hypot(mx - cx, my - cy);
-      const ang = Math.atan2(my - cy, mx - cx) + (Math.random() - .5) * 1.1, v = (320 + Math.random() * 760) * speed;
-      pieces.push({x, y, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v - 180 * speed, spin: (Math.random() - .5) * 11,
-        delay: (d / far) * 240 + Math.random() * 60, life: 900 + Math.random() * 650, tint: Math.random() < .14});
+      const ang = Math.atan2(my - cy, mx - cx) + (Math.random() - .5) * 1.2, dist = reach * (.35 + Math.random() * .9);
+      pieces.push({x, y, dx: Math.cos(ang) * dist, dy: Math.sin(ang) * dist, rot: (Math.random() - .5) * 7,
+        out: (d / far) * 160 + Math.random() * 80, back: Math.random() * 260, tint: Math.random() < .16, ex: 0, ey: 0});
     }
     if (pieces.length < 20) { finish(); return; }
     t0 = performance.now();
@@ -1045,49 +1046,59 @@ html.boot-on{overflow:hidden}
   }
 
   const outBack = k => 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2);
+  const easeOut = k => 1 - Math.pow(1 - k, 3);
+  const inOut = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  let tx = 0, ty = 0; // where the heading sits once the page is in
   function frame(now) {
     if (ended) return;
     const t = now - t0;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, cv.width, cv.height);
     if (t < POP + HOLD) {
-      // pop in, then hold
-      const k = Math.min(1, t / POP), sc = .86 + .14 * outBack(k);
+      const k = Math.min(1, t / POP), sc = .86 + .14 * outBack(k), c = W / 2, m = H / 2;
       ctx.globalAlpha = Math.min(1, t / 320);
-      ctx.setTransform(sc, 0, 0, sc, cx * dpr * (1 - sc), cy * dpr * (1 - sc));
+      ctx.setTransform(sc, 0, 0, sc, c * dpr * (1 - sc), m * dpr * (1 - sc));
       ctx.drawImage(off, 0, 0);
       raf = requestAnimationFrame(frame);
       return;
     }
-    const b = t - POP - HOLD; // time since the break began
-    if (b > CRACK + 140) reveal();
-    let alive = false;
-    for (const p of pieces) {
-      let x = p.x, y = p.y, sc = 1, rot = 0, a = 1;
-      if (b < CRACK) sc = 1 - .2 * (b / CRACK);           // the name turns into a mosaic of pieces
-      else {
-        const e = b - CRACK - p.delay;
-        sc = .8;
-        if (e > 0) {
-          const k = e / p.life, s = e / 1000;
-          if (k >= 1) continue;
-          x += p.vx * s; y += p.vy * s + 900 * s * s; rot = p.spin * s; a = 1 - k * k; sc = .8 * (1 - .45 * k);
-        }
-      }
-      alive = true;
-      const c = Math.cos(rot) * sc * dpr, n = Math.sin(rot) * sc * dpr, h2 = st / 2;
-      ctx.globalAlpha = a;
-      ctx.setTransform(c, n, -n, c, (x + h2) * dpr, (y + h2) * dpr);
-      ctx.drawImage(off, p.x * dpr, p.y * dpr, st * dpr, st * dpr, -h2, -h2, st, st);
-      if (p.tint && b > CRACK) { ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = 'rgba(141,166,255,.75)'; ctx.fillRect(-h2, -h2, st, st); ctx.globalCompositeOperation = 'source-over'; }
+    const b = t - POP - HOLD, g0 = CRACK + SCATTER;
+    if (b > g0 - 150 && !gathering) {
+      // page comes in; the heading stays hidden until the pieces land in it
+      gathering = true;
+      h1.classList.add('forming'); root.classList.remove('boot-on');
+      const nb = box(); tx = nb.L; ty = nb.T;
     }
-    if (alive) raf = requestAnimationFrame(frame); else finish();
+    const h2 = st / 2;
+    let done = true;
+    for (const p of pieces) {
+      let x = p.x, y = p.y, sc = 1, rot = 0, tint = 0;
+      if (b < CRACK) sc = 1 - .22 * (b / CRACK);
+      else if (b < g0 + p.back) {
+        const k = Math.max(0, Math.min(1, (b - CRACK - p.out) / (SCATTER - 160))), e = easeOut(k);
+        x += p.dx * e; y += p.dy * e; rot = p.rot * e; sc = .78; tint = e;
+        p.ex = x; p.ey = y;
+      }
+      if (b >= g0 + p.back) {
+        const k = Math.min(1, (b - g0 - p.back) / GATHER), e = inOut(k);
+        const fx = tx + (p.x - ox) / s, fy = ty + (p.y - oy) / s;
+        x = p.ex + (fx - p.ex) * e; y = p.ey + (fy - p.ey) * e;
+        rot = p.rot * (1 - e); sc = .78 + (1 / s - .78) * e; tint = 1 - e;
+        if (k < 1) done = false;
+      } else done = false;
+      const c = Math.cos(rot) * sc * dpr, n = Math.sin(rot) * sc * dpr;
+      ctx.globalAlpha = 1;
+      ctx.setTransform(c, n, -n, c, (x + h2 * sc) * dpr, (y + h2 * sc) * dpr);
+      ctx.drawImage(off, p.x * dpr, p.y * dpr, st * dpr, st * dpr, -h2, -h2, st, st);
+      if (p.tint && tint > 0) { ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = `rgba(141,166,255,${.75 * tint})`; ctx.fillRect(-h2, -h2, st, st); ctx.globalCompositeOperation = 'source-over'; }
+    }
+    if (done) finish(); else raf = requestAnimationFrame(frame);
   }
 
   evs.forEach(ev => addEventListener(ev, finish, {passive: true}));
   addEventListener('resize', onResize, {passive: true});
   document.addEventListener('visibilitychange', onHide);
-  window.__bootSafety = setTimeout(finish, 6500);
+  window.__bootSafety = setTimeout(finish, 7000);
   const font = getComputedStyle(h1).fontFamily.split(',')[0];
   const wait = document.fonts && document.fonts.load ? document.fonts.load(`600 100px ${font}`) : Promise.resolve();
   Promise.race([wait, new Promise(r => setTimeout(r, 1200))]).then(build, build);
