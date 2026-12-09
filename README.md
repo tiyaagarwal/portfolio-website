@@ -34,7 +34,7 @@ Then open `http://localhost:8000`.
 ## Files
 
 - `index.html` — the entire site (markup, styles, and scripts).
-- `profile.png` — hero section profile photo.
+- `profile.jpg` — About section profile photo.
 - `Tiya_Agarwal_Resume.pdf` — résumé linked from the nav and hero sections.
 
 ## License
