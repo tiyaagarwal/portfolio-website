@@ -1381,7 +1381,7 @@ const watch = el => revObs.observe(el);
 /* ================= hero graph ================= */
 const NODES = {
   query:{x:36,y:150,label:'query',d:'Query — the entry point for every retrieval request.',p:['sagevault','raglean']},
-  embed:{x:150,y:84,label:'embed',d:'Embeddings — sentence-transformer vectors for queries and chunks.',p:['raglean','sagevault']},
+  embed:{x:150,y:84,label:'embed',d:'Embeddings — raglean\'s offline hashing vectorizer, SageVault\'s Google text-embedding-004 API.',p:['raglean','sagevault']},
   cache:{x:150,y:214,label:'cache',d:'Semantic cache — keyed on the query embedding, so paraphrases still hit.',p:['raglean']},
   faiss:{x:270,y:120,label:'faiss',d:'FAISS — vector retrieval over chunked documents.',p:['sagevault','raglean']},
   router:{x:270,y:250,label:'router',d:'Complexity router — cheap tier for lookups, premium for hard queries.',p:['raglean']},
