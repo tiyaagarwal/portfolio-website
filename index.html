@@ -134,7 +134,10 @@ summary:hover{color:var(--blue-hi)}
 details li{position:relative;padding-left:20px;margin-top:.6em}
 details li::before{content:"";position:absolute;left:3px;top:.66em;width:5px;height:5px;border-radius:50%;background:var(--ink3)}
 pre{margin:18px 0 0;padding:16px 18px;background:#07090C;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:400 14px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-pre + .cap,table + .cap{margin-top:10px!important}
+pre + .cap,table + .cap,.shot + .cap{margin-top:10px!important}
+.shot{display:block;margin-top:20px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.shot:hover{border-color:var(--ink3)}
 table{border-collapse:collapse;width:100%;margin-top:18px;font-size:16.5px;line-height:1.4}
 th,td{text-align:left;font-weight:400;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
 thead th{color:var(--ink3)}
@@ -348,18 +351,20 @@ html.boot-on{overflow:hidden}
         <div class="txt">
         <p>When one service fails, alerts go off everywhere and it’s hard to tell which one started it. RootPilot collects the events, flags whatever is behaving oddly, and lets you ask a Gemini assistant what went wrong with the incident already in front of it.</p>
         <p>The events are simulated. I wrote a small service whose only job is to fail.</p>
+        <a class="shot" href="img/rootpilot.png" target="_blank" rel="noopener"><img src="img/rootpilot.png" width="1640" height="1320" loading="lazy" alt="RootPilot’s dashboard: system health at 60%, 24 active incidents, all NullPointerException, and a short briefing that points to auth-service"></a>
+        <p class="cap">The dashboard on my Mac, after I made that service fail 24 times.</p>
         <details>
           <summary>How it’s built</summary>
           <ul>
             <li>A Spring Boot backend reads events from RabbitMQ and compares each one with a rolling window of the last 30 readings (a Z-score).</li>
             <li>Incidents are saved in PostgreSQL with Redis in front. If Redis goes down, it reads from the database instead.</li>
             <li>The React dashboard includes a map of the services and how they depend on each other.</li>
-            <li>The backend runs on Railway and the frontend on Vercel, behind a JWT login.</li>
+            <li>You sign in to the dashboard with a username and password, and it uses JWT from there.</li>
           </ul>
         </details>
         </div>
         <p class="made">Made with Java 21, Spring Boot, PostgreSQL, Redis, RabbitMQ, React, TypeScript, Gemini</p>
-        <p class="out"><a href="https://rootpilot-frontend.vercel.app" target="_blank" rel="noopener">Live site</a><a href="https://github.com/tiyaagarwal/RootPilot" target="_blank" rel="noopener">Code</a></p>
+        <p class="out"><a href="https://github.com/tiyaagarwal/RootPilot" target="_blank" rel="noopener">Code</a></p>
       </article>
       <article class="card" id="p-raftsim">
         <h3>raftsim</h3>
@@ -382,14 +387,13 @@ html.boot-on{overflow:hidden}
         <p class="made">Made with TypeScript and Node.js, no runtime dependencies</p>
         <p class="out"><a href="https://github.com/tiyaagarwal/raftsim" target="_blank" rel="noopener">Code</a></p>
       </article>
-      <article class="card" id="p-repguard">
-        <h3>RepGuard</h3>
+      <article class="card" id="p-mockmate">
+        <h3>MockMate</h3>
         <div class="txt">
-        <p>A band for your forearm that tells you when your form is off at the gym. It reads a gyroscope 50 times a second, splits the movement into reps, and decides on the device itself. One blink means the rep was good, two means fix it, so it works if you’re colorblind.</p>
-        <p>The model is a random forest that I export as plain C if/else, so the chip doesn’t need a machine learning library. It began as a wearable computing course project with two teammates.</p>
+        <p>Interview practice for when there’s nobody to practice with. Gemini writes questions for the role you pick, you record your answers on video in the browser, and Vertex AI transcribes them and scores both what you said and how you said it.</p>
         </div>
-        <p class="made">Made with ESP32, MPU6050 gyroscope, C++, scikit-learn, Flask</p>
-        <p class="out"><a href="https://github.com/tiyaagarwal/RepGuard" target="_blank" rel="noopener">Code</a></p>
+        <p class="made">Made with FastAPI, React, MongoDB, Gemini, Vertex AI, AWS S3</p>
+        <p class="out"><a href="https://github.com/tiyaagarwal/MockMate" target="_blank" rel="noopener">Code</a></p>
       </article>
       </div>
       <div class="col">
@@ -429,13 +433,14 @@ html.boot-on{overflow:hidden}
         <p class="made">Made with Node.js, Express, SQLite, Burp Suite, Postman</p>
         <p class="out"><a href="https://github.com/tiyaagarwal/notevault-vapt-assessment/blob/main/report/VAPT_Report.md" target="_blank" rel="noopener">Read the report</a><a href="https://github.com/tiyaagarwal/notevault-vapt-assessment" target="_blank" rel="noopener">Code</a></p>
       </article>
-      <article class="card" id="p-mockmate">
-        <h3>MockMate</h3>
+      <article class="card" id="p-repguard">
+        <h3>RepGuard</h3>
         <div class="txt">
-        <p>Interview practice for when there’s nobody to practice with. Gemini writes questions for the role you pick, you record your answers on video in the browser, and Vertex AI transcribes them and scores both what you said and how you said it.</p>
+        <p>A band for your forearm that tells you when your form is off at the gym. It reads a gyroscope 50 times a second, splits the movement into reps, and decides on the device itself. One blink means the rep was good, two means fix it, so it works if you’re colorblind.</p>
+        <p>The model is a random forest that I export as plain C if/else, so the chip doesn’t need a machine learning library. It began as a wearable computing course project with two teammates.</p>
         </div>
-        <p class="made">Made with FastAPI, React, MongoDB, Gemini, Vertex AI, AWS S3</p>
-        <p class="out"><a href="https://github.com/tiyaagarwal/MockMate" target="_blank" rel="noopener">Code</a></p>
+        <p class="made">Made with ESP32, MPU6050 gyroscope, C++, scikit-learn, Flask</p>
+        <p class="out"><a href="https://github.com/tiyaagarwal/RepGuard" target="_blank" rel="noopener">Code</a></p>
       </article>
       </div>
     </div>
