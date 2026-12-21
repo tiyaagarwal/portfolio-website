@@ -1,19 +1,16 @@
-# Tiya Agarwal — Portfolio
+# Tiya Agarwal, portfolio
 
 **Live: [tiya-agarwal-portfolio.vercel.app](https://tiya-agarwal-portfolio.vercel.app/)**
 
-Personal portfolio site — a single-page site covering about, experience, projects, and skills, with a security-focused section and a contact form.
+My portfolio: internships, projects, the tools I use and where I used them, and a contact form.
 
 ## Stack
 
-Plain HTML, CSS, and JavaScript — no build step, no dependencies, no
-framework. Everything lives in `index.html`.
+Plain HTML, CSS and JavaScript in one file, `index.html`. No build step and no dependencies.
 
-- Fonts are loaded from Google Fonts (Space Grotesk, Inter, JetBrains Mono).
-- The contact form posts to [Formspree](https://formspree.io) (form ID
-  configured via `FORMSPREE_ID` in `index.html`).
-- Dark/light theme toggle, section reveal animations, and a project filter
-  grid are implemented in vanilla JS.
+- The typeface is General Sans, from Fontshare.
+- The contact form posts to [Formspree](https://formspree.io).
+- `data/contributions.json` holds my GitHub activity and pull requests. A GitHub Action refreshes it every day with `scripts/contributions.mjs`.
 
 ## Deployment
 
@@ -33,10 +30,11 @@ Then open `http://localhost:8000`.
 
 ## Files
 
-- `index.html` — the entire site (markup, styles, and scripts).
-- `profile.jpg` — About section profile photo.
-- `Tiya_Agarwal_Resume.pdf` — résumé linked from the nav and hero sections.
+- `index.html`: the whole site.
+- `img/`: my photo.
+- `og.png`: the image shown when the site is shared as a link.
+- `Tiya_Agarwal_Resume.pdf`: the résumé linked from the menu.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
