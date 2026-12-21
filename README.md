@@ -6,9 +6,15 @@ My portfolio: internships, projects, the tools I use and where I used them, and 
 
 ## Stack
 
-Plain HTML, CSS and JavaScript in one file, `index.html`. No build step and no dependencies.
+Plain HTML, CSS and JavaScript. The page is one file, `index.html`, with no build step and no dependencies.
 
 - The typeface is General Sans, from Fontshare.
+- `js/raftsim.js` is the real [raftsim](https://github.com/tiyaagarwal/raftsim) source with the types removed and two hooks added so the page can draw messages. Visitors can crash its servers.
+- `img/repguard.mp4` is a clip of the real RepGuard prototype, cropped and without sound.
+- The RepGuard demo runs the same decision trees as the [firmware](https://github.com/tiyaagarwal/RepGuard), on simulated reps.
+- The intro, headings and photos are cut into small pieces on a canvas. You can pick the photos up, throw them or click to break them.
+- The page changes color between sections. The colors come from the photos.
+- All motion is off for anyone who asks their device for reduced motion.
 - The contact form posts to [Formspree](https://formspree.io).
 - `data/contributions.json` holds my GitHub activity and pull requests. A GitHub Action refreshes it every day with `scripts/contributions.mjs`.
 
@@ -31,7 +37,7 @@ Then open `http://localhost:8000`.
 ## Files
 
 - `index.html`: the whole site.
-- `img/`: my photo.
+- `img/`: photos, a project screenshot and the RepGuard clip.
 - `og.png`: the image shown when the site is shared as a link.
 - `Tiya_Agarwal_Resume.pdf`: the résumé linked from the menu.
 
