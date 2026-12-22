@@ -453,7 +453,7 @@ details[open]::details-content{height:auto}
       </article>
       <article class="card big flip" id="p-raftsim">
         <div class="say">
-          <h3>raftsim</h3>
+          <h3>raftreplay</h3>
           <div class="txt">
         <p>Raft is how a group of servers agree on the same history even when some of them crash. It’s easy to get almost right. So I wrote it together with a simulator that crashes servers, cuts the network and scrambles messages, all driven by one seed. If something breaks, the same seed replays it exactly.</p>
         <pre>$ npm run fuzz -- --seeds 10000
@@ -471,13 +471,13 @@ details[open]::details-content{height:auto}
         </details>
           </div>
           <p class="made">Made with TypeScript and Node.js, no runtime dependencies</p>
-          <p class="out"><a href="https://github.com/tiyaagarwal/raftsim" target="_blank" rel="noopener">Code</a></p>
+          <p class="out"><a href="https://tiyaagarwal.github.io/raftreplay/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/tiyaagarwal/raftreplay" target="_blank" rel="noopener">Code</a></p>
         </div>
         <figure id="raft" class="raft" hidden>
           <div id="ring"><canvas aria-hidden="true"></canvas></div>
           <p id="raftSay" class="now" aria-live="polite">Five servers, no leader yet. They’re about to vote for one.</p>
           <div class="ctl"><button type="button" class="btn" data-raft="crash">Crash leader</button><button type="button" class="btn" data-raft="cut">Cut leader off</button><button type="button" class="btn" data-raft="fix">Fix all</button><button type="button" class="btn" data-raft="play">Pause</button></div>
-          <figcaption class="cap">This is raftsim itself, running in your browser. Click any server to crash it. The squares are each server’s log: a square fills in once most servers have that entry, and the color changes with every new leader. <span id="raftTally"></span></figcaption>
+          <figcaption class="cap">This is raftreplay itself, running in your browser. Click any server to crash it. The squares are each server’s log: a square fills in once most servers have that entry, and the color changes with every new leader. <span id="raftTally"></span></figcaption>
         </figure>
       </article>
       <article class="card big" id="p-repguard">
