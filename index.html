@@ -60,15 +60,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .wrap{max-width:1240px;margin:0 auto;padding:0 var(--gut)}
 .skip{position:fixed;left:16px;top:-80px;z-index:100;padding:10px 16px;background:var(--blue);color:#fff}
 .skip:focus{top:16px}
-.btn{display:inline-block;padding:12px 20px;border-radius:10px;border:1px solid var(--ink);color:var(--ink);font-weight:500;line-height:1.35;text-decoration:none}
-.btn:hover:not(:disabled){background:#fff}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;border:1px solid var(--ink);background:linear-gradient(var(--marigold),var(--marigold)) no-repeat 0 100%/100% 0;color:var(--ink);font-weight:500;line-height:1.35;text-decoration:none}
+.btn:hover:not(:disabled){background-size:100% 100%}
 .btn.main{background-color:var(--blue);border-color:var(--blue);color:#fff}
-.btn.main:hover:not(:disabled){background:#2238AE;border-color:#2238AE;color:#fff}
+.btn.main:hover:not(:disabled){color:var(--ink);border-color:var(--ink)}
 .cap{color:var(--ink3);font-size:15.5px;line-height:1.5}
 
 /* top bar */
-.nav{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid transparent;transition:opacity .7s}
-.nav.scrolled{background:#fff;border-color:var(--line)}
+.nav{position:fixed;inset:0 0 auto;z-index:50;background:var(--bg);border-bottom:1px solid transparent;transition:opacity .7s,background-color .7s,border-color .3s}
+.nav.scrolled{border-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
 .brand{font-weight:600;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
 .links{position:relative;display:flex;align-items:center;gap:28px}
@@ -90,6 +90,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* sections */
 section{background:var(--tone,var(--sky));--bg:var(--tone,var(--sky))}
 #about{--tone:var(--butter)}#experience{--tone:var(--lilac)}#skills,#achievements{--tone:var(--apricot)}#github{--tone:var(--lilac)}#contact{--tone:var(--marigold);--ink2:#2C3260;--ink3:#3A4068;--line2:rgba(27,33,80,.5)}
+/* the page itself takes the color of the section you're in, so the sections are clear */
+.flow{background-color:var(--bg);transition:background-color .7s}
+.flow section,.flow footer{background:none}
 section:not(.hero){padding:clamp(48px,4.6vw,70px) 0}
 #achievements{padding-top:0!important}
 h2{font-size:clamp(36px,4.6vw,60px);line-height:1.05;font-weight:500;letter-spacing:-.035em;margin-bottom:clamp(26px,3vw,40px);text-wrap:balance}
@@ -184,6 +187,14 @@ td:last-child,th:last-child{text-align:right;padding-right:0;font-variant-numeri
 .map.on path.hot{opacity:1;stroke-width:2}
 .also{margin-top:32px;max-width:44em}
 
+/* Smart India Hackathon */
+.sih{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(26px,4vw,56px);align-items:start;margin-bottom:clamp(40px,4.6vw,64px)}
+.sih p + p{margin-top:.8em}
+.sih h3{margin-bottom:14px}
+.sih .shot{margin-top:0}
+.sih pre{background:#fff}
+.sih .cap{margin-top:10px}
+
 /* certificates and the rest */
 .rest{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,6vw,88px)}
 .rest li{padding:13px 0;border-top:1px solid var(--line);color:var(--ink)}
@@ -229,7 +240,25 @@ html.boot-on{overflow:hidden}
 .boot-cv.out{opacity:0}
 
 /* motion */
-.btn{transition:background-color .15s,border-color .15s,color .15s}
+.btn{transition:background-size .28s cubic-bezier(.2,.8,.2,1),border-color .2s,color .2s}
+.draws .job .rail::before{background:linear-gradient(var(--blue-hi),var(--blue-hi)) no-repeat 0 0/100% calc(var(--p,0)*100%),var(--line2)}
+.draws .job .rail::after{background:var(--bg);border:2px solid var(--line2);transition:background .3s,border-color .3s}
+.draws .job.hit .rail::after{background:var(--blue-hi);border-color:var(--blue-hi)}
+.h .n,.h .up{transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--i)*55ms),stroke-dashoffset .8s ease calc(var(--i)*55ms)}
+.h .up{stroke-dasharray:1}
+.wait .h .n{transform:translateY(var(--dy))}
+.wait .h .up{stroke-dashoffset:1}
+.map path{stroke-dasharray:1}
+.map.wait path{stroke-dashoffset:1}
+.map.drawn path{animation:wire 1.1s ease both;animation-delay:calc(var(--i)*32ms)}
+@keyframes wire{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.map path.run{opacity:1!important;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:.015 1.2;animation:run 1.5s linear infinite}
+.map path.run.back{animation-direction:reverse}
+@keyframes run{from{stroke-dashoffset:.015}to{stroke-dashoffset:-1}}
+.cal circle{transform-box:fill-box;transform-origin:center}
+.cal.wait circle{transform:scale(0)}
+.cal.pop circle{animation:pop .4s ease-out both;animation-delay:calc(var(--i)*4ms)}
+@keyframes pop{from{transform:scale(0)}to{transform:none}}
 .btn:disabled{opacity:.4;cursor:default}
 summary::marker{color:var(--ink3)}
 details::details-content{height:0;overflow:clip;transition:height .3s ease,content-visibility .3s allow-discrete}
@@ -245,13 +274,16 @@ details[open]::details-content{height:auto}
 .raft canvas,.rep canvas{position:absolute;inset:0;width:100%;height:100%}
 .srv{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%}
 .srv:hover{box-shadow:0 0 0 2px var(--ink3)}
-.rep{margin-top:22px}
-.duo p + p{margin-top:.8em}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) 196px;gap:24px}
+.rep{grid-column:1/-1}
+.rep .bar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(26px,4vw,56px);align-items:center}
+.rep .now{margin-top:0;min-height:1.6em}
+.media{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.big .media figure{align-self:start}
+.media img{width:100%;height:auto;border-radius:10px}
+.media img + img{margin-top:12px}
 .clip div{position:relative}
 .clip video{display:block;width:100%;height:auto;border-radius:10px;background:#F1F4FC}
 .clip button{position:absolute;left:8px;bottom:8px;padding:5px 11px;font-size:15px;border-radius:7px;background:rgba(255,255,255,.92);color:var(--ink)}
-.clip .cap{margin-top:8px}
 .rep .tape{position:relative;height:190px;background:linear-gradient(90deg,rgba(47,70,208,.09) 1px,transparent 1px) 0 0/19px 19px,linear-gradient(rgba(47,70,208,.09) 1px,transparent 1px) 0 0/19px 19px,#F8FAFF;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 #led{position:absolute;right:16px;top:16px;width:24px;height:24px;border-radius:50%;background:#B9C1DE;border:4px solid var(--ink)}
 #led.on{background:#fff;box-shadow:0 0 0 7px rgba(255,199,60,.85),0 0 34px 20px rgba(255,199,60,.55)}
@@ -260,13 +292,19 @@ details[open]::details-content{height:auto}
 .rag li{display:grid;grid-template-columns:1.6em 1fr auto;gap:0 6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .rag b{font-weight:600;font-variant-numeric:tabular-nums}
 .rag i{display:flex;gap:4px}
-.rag u{width:11px;height:11px;border-radius:50%;background:var(--blue-hi)}
+.rag u{width:11px;height:11px;border-radius:50%;background:var(--blue-hi);transition:transform .6s cubic-bezier(.2,.8,.3,1) calc(var(--i)*70ms),opacity .2s calc(var(--i)*70ms)}
+.rag.wait u{opacity:0;transform:translateY(-60px)}
 .rag li:nth-child(1) u{background:var(--emerald)}
 .rag li:nth-child(3) u{background:#C8660A}
 .rag li:nth-child(4) u{background:var(--pink)}
 .rag + .cap{margin-top:10px!important}
 
-#p-notevault td span{background:linear-gradient(var(--emerald),var(--emerald)) no-repeat 0 58%/100% 1.5px;color:var(--ink3)}
+#p-notevault td span{background:linear-gradient(var(--emerald),var(--emerald)) no-repeat 0 58%/100% 1.5px;color:var(--ink3);transition:background-size .5s ease,color .5s}
+#p-notevault tr:nth-child(2) span{transition-delay:.3s}
+#p-notevault tr:nth-child(3) span{transition-delay:.6s}
+#p-notevault tr:nth-child(4) span{transition-delay:.9s}
+#p-notevault tr:nth-child(5) span{transition-delay:1.2s}
+#p-notevault .wait td span{background-size:0 1.5px;color:var(--ink2)}
 @media (min-width:1001px){.big.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.flip figure{order:-1}}
 @media (max-width:1000px){
   .big{grid-template-columns:minmax(0,1fr)}
@@ -301,7 +339,8 @@ details[open]::details-content{height:auto}
   .map-r{padding:20px 0 0;margin-top:20px;border-top:1px solid var(--line)}
   .map button{padding:6px 0}
 }
-@media (max-width:560px){.duo{grid-template-columns:minmax(0,1fr)}.clip{max-width:260px}}
+@media (max-width:760px){.sih,.rep .bar{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.media{gap:12px}.media img + img{margin-top:8px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,::details-content{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -441,6 +480,26 @@ details[open]::details-content{height:auto}
           <figcaption class="cap">This is raftsim itself, running in your browser. Click any server to crash it. The squares are each server’s log: a square fills in once most servers have that entry, and the color changes with every new leader. <span id="raftTally"></span></figcaption>
         </figure>
       </article>
+      <article class="card big" id="p-repguard">
+        <div class="say">
+          <h3>RepGuard</h3>
+          <div class="txt">
+        <p>A band for your forearm that tells you when your form is off at the gym. It reads a gyroscope 50 times a second, splits the movement into reps, and decides on the device itself. One blink means the rep was good, two means fix it, so it works if you’re colorblind.</p>
+        <p>The model is a random forest that I export as plain C if/else, so the chip doesn’t need a machine learning library. It began as a wearable computing course project with two teammates.</p>
+          </div>
+          <p class="made">Made with ESP32, MPU6050 gyroscope, C++, scikit-learn, Flask</p>
+          <p class="out"><a href="https://github.com/tiyaagarwal/RepGuard" target="_blank" rel="noopener">Code</a></p>
+        </div>
+        <div class="media">
+          <figure class="clip"><div><video src="img/repguard.mp4" poster="img/repguard.jpg" width="464" height="620" muted loop playsinline controls preload="none" aria-label="The RepGuard band on a forearm, its white light blinking after each movement, then a laptop counting the reps"></video></div><figcaption class="cap">Our prototype at the demo, April 2026. The white light is its verdict.</figcaption></figure>
+          <figure><img src="img/repguard-correct.jpg" width="1000" height="489" loading="lazy" decoding="async" alt="The RepGuard page on a laptop with its status showing Correct in green, above a count of correct and wrong reps"><img src="img/repguard-wrong.jpg" width="1000" height="833" loading="lazy" decoding="async" alt="The same page with its status showing Wrong in red, and a chart of correct and wrong reps"><figcaption class="cap">The page it reports to. The status turns green for a good rep and red for a bad one.</figcaption></figure>
+        </div>
+        <figure id="rep" class="rep" hidden>
+          <div class="tape"><canvas aria-hidden="true"></canvas><i id="led" aria-hidden="true"></i></div>
+          <div class="bar"><div><div class="ctl"><button type="button" class="btn" data-rep="good">Do a good rep</button><button type="button" class="btn" data-rep="bad">Do a bad one</button></div></div>
+          <div><p id="repSay" class="now" aria-live="polite">The band is on and waiting for a rep.</p><figcaption class="cap">The curls are simulated, but the same model that goes on the chip is judging them here.</figcaption></div></div>
+        </figure>
+      </article>
       <div class="col">
       <article class="card" id="p-rootpilot">
         <h3>RootPilot</h3>
@@ -462,21 +521,13 @@ details[open]::details-content{height:auto}
         <p class="made">Made with Java 21, Spring Boot, PostgreSQL, Redis, RabbitMQ, React, TypeScript, Gemini</p>
         <p class="out"><a href="https://github.com/tiyaagarwal/RootPilot" target="_blank" rel="noopener">Code</a></p>
       </article>
-      <article class="card" id="p-repguard">
-        <h3>RepGuard</h3>
-        <div class="txt"><div class="duo"><div>
-        <p>A band for your forearm that tells you when your form is off at the gym. It reads a gyroscope 50 times a second, splits the movement into reps, and decides on the device itself. One blink means the rep was good, two means fix it, so it works if you’re colorblind.</p>
-        <p>The model is a random forest that I export as plain C if/else, so the chip doesn’t need a machine learning library. It began as a wearable computing course project with two teammates.</p></div>
-          <figure class="clip"><div><video src="img/repguard.mp4" poster="img/repguard.jpg" width="464" height="620" muted loop playsinline controls preload="none" aria-label="The RepGuard band on a forearm, its white light blinking after each movement, then a laptop counting the reps"></video></div><figcaption class="cap">Our prototype at the demo, April 2026. The white light is its verdict.</figcaption></figure></div>
-          <figure id="rep" class="rep" hidden>
-            <div class="tape"><canvas aria-hidden="true"></canvas><i id="led" aria-hidden="true"></i></div>
-            <p id="repSay" class="now" aria-live="polite">The band is on and waiting for a rep.</p>
-            <div class="ctl"><button type="button" class="btn" data-rep="good">Do a good rep</button><button type="button" class="btn" data-rep="bad">Do a bad one</button></div>
-            <figcaption class="cap">The curls are simulated, but the same model that goes on the chip is judging them here.</figcaption>
-          </figure>
+      <article class="card" id="p-mockmate">
+        <h3>MockMate</h3>
+        <div class="txt">
+        <p>Interview practice for when there’s nobody to practice with. Gemini writes questions for the role you pick, you record your answers on video in the browser, and Vertex AI transcribes them and scores both what you said and how you said it.</p>
         </div>
-        <p class="made">Made with ESP32, MPU6050 gyroscope, C++, scikit-learn, Flask</p>
-        <p class="out"><a href="https://github.com/tiyaagarwal/RepGuard" target="_blank" rel="noopener">Code</a></p>
+        <p class="made">Made with FastAPI, React, MongoDB, Gemini, Vertex AI, AWS S3</p>
+        <p class="out"><a href="https://github.com/tiyaagarwal/MockMate" target="_blank" rel="noopener">Code</a></p>
       </article>
       </div>
       <div class="col">
@@ -485,7 +536,7 @@ details[open]::details-content{height:auto}
         <div class="txt">
         <p>Apps that answer questions from documents pay for a language model call every time, even when the question is easy or was asked a minute ago in other words. RAGLean sits in between. It reuses earlier answers, sends easy questions to a cheaper model, and trims the text before it goes in the prompt.</p>
         <p>On a 27-question benchmark it cut cost by 91% and response time by 71%, and the answers scored about the same. That was against a simulated model provider, so it tests the logic. It isn’t a real bill.</p>
-        <ul class="rag" id="rag" aria-label="Where the 27 benchmark questions went"><li><b>8</b><span>Already answered, so no model needed</span><i style="--w:8"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></i></li><li><b>14</b><span>Small, cheap model</span><i style="--w:14"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></i></li><li><b>4</b><span>Medium model</span><i style="--w:4"><u></u><u></u><u></u><u></u></i></li><li><b>1</b><span>Big, expensive model</span><i style="--w:1"><u></u></i></li></ul>
+        <ul class="rag" id="rag" aria-label="Where the 27 benchmark questions went"><li><b>8</b><span>Already answered, so no model needed</span><i style="--w:8"><u style="--i:0"></u><u style="--i:1"></u><u style="--i:2"></u><u style="--i:3"></u><u style="--i:4"></u><u style="--i:5"></u><u style="--i:6"></u><u style="--i:7"></u></i></li><li><b>14</b><span>Small, cheap model</span><i style="--w:14"><u style="--i:8"></u><u style="--i:9"></u><u style="--i:10"></u><u style="--i:11"></u><u style="--i:12"></u><u style="--i:13"></u><u style="--i:14"></u><u style="--i:15"></u><u style="--i:16"></u><u style="--i:17"></u><u style="--i:18"></u><u style="--i:19"></u><u style="--i:20"></u><u style="--i:21"></u></i></li><li><b>4</b><span>Medium model</span><i style="--w:4"><u style="--i:22"></u><u style="--i:23"></u><u style="--i:24"></u><u style="--i:25"></u></i></li><li><b>1</b><span>Big, expensive model</span><i style="--w:1"><u style="--i:26"></u></i></li></ul>
         <p class="cap">Where the 27 questions went. Each dot is one.</p>
         <details>
           <summary>How it’s built</summary>
@@ -517,14 +568,6 @@ details[open]::details-content{height:auto}
         </div>
         <p class="made">Made with Node.js, Express, SQLite, Burp Suite, Postman</p>
         <p class="out"><a href="https://github.com/tiyaagarwal/notevault-vapt-assessment/blob/main/report/VAPT_Report.md" target="_blank" rel="noopener">Read the report</a><a href="https://github.com/tiyaagarwal/notevault-vapt-assessment" target="_blank" rel="noopener">Code</a></p>
-      </article>
-      <article class="card" id="p-mockmate">
-        <h3>MockMate</h3>
-        <div class="txt">
-        <p>Interview practice for when there’s nobody to practice with. Gemini writes questions for the role you pick, you record your answers on video in the browser, and Vertex AI transcribes them and scores both what you said and how you said it.</p>
-        </div>
-        <p class="made">Made with FastAPI, React, MongoDB, Gemini, Vertex AI, AWS S3</p>
-        <p class="out"><a href="https://github.com/tiyaagarwal/MockMate" target="_blank" rel="noopener">Code</a></p>
       </article>
       </div>
     </div>
@@ -559,12 +602,32 @@ details[open]::details-content{height:auto}
 <section id="achievements" aria-labelledby="ach-h">
   <div class="wrap">
     <h2 id="ach-h">Hackathons, talks and certificates</h2>
+    <article class="sih" id="sih">
+      <div>
+        <h3>Smart India Hackathon 2025</h3>
+        <p>My team, Root Force, took on problem 25008: getting schools and colleges ready for disasters. We designed a site where students learn what to do in a fire, flood or earthquake, take quizzes, and practice with drills, and teachers can see who’s ready.</p>
+        <p>We also trained a small Python model on made-up weather and disaster records for Punjab, 2010 to 2024. Give it a disaster and it predicts the class of area likely to be affected, then lists ways to prevent the worst of it.</p>
+        <details><summary>What it prints for a flood</summary>
+        <pre>Enter a disaster name (e.g., Flood, Earthquake): flood
+
+--- Prediction for 'Flood' ---
+Most likely affected area class: 0 (88.00%)
+
+--- Preventive Measures ---
+- Routine maintenance and investment in infrastructure, such as desilting canals and reinforcing riverbanks, is crucial.
+- Modernize drainage networks and prevent unregulated construction on floodplains.
+- Revise dam management policies to be predictive rather than reactive, ensuring adequate flood cushion in reservoirs.
+- Adopt community preparedness programs with early warning systems and village-level forecasts.
+- Strengthen embankments (dhussi bundhs) and prevent illegal sand mining.</pre></details>
+      </div>
+      <figure><span class="shot"><img src="img/sih.jpg" width="1596" height="1020" loading="lazy" decoding="async" alt="Disaster Learning Modules page with cards for earthquake, fire, flood, pandemic, cyclone and general safety, each with a progress bar"></span><figcaption class="cap">The learning page from our prototype, running on sample data.</figcaption></figure>
+    </article>
     <div class="row">
-      <figure class="wide" style="--r:1.905"><img src="img/arcs.jpg" width="1400" height="735" loading="lazy" decoding="async" alt="Tiya in an orange T-shirt waving at a table of teammates and laptops in a packed hall"><figcaption class="cap">About five in the morning at the ARCS hackathon, September 2023</figcaption></figure>
+      <figure class="wide" style="--r:1.905"><img src="img/arcs.jpg" width="1400" height="735" loading="lazy" decoding="async" alt="Tiya in an orange T-shirt waving at a table of teammates and laptops in a packed hall"><figcaption class="cap">About five in the morning at the ARCS hackathon</figcaption></figure>
       <figure class="wide" style="--r:1.465"><img src="img/gravitas.jpg" width="1200" height="819" loading="lazy" decoding="async" alt="Tiya and a teammate in matching graVITas’23 T-shirts, a laptop open between them"><figcaption class="cap">With a teammate at graVITas, VIT’s tech fest, 2023</figcaption></figure>
     </div>
     <div class="row">
-      <figure class="wide" style="--r:1.778"><img src="img/ieee.jpg" width="880" height="495" loading="lazy" decoding="async" alt="A speaker on stage behind rows of open laptops, next to an IEEE Computer Society sign"><figcaption class="cap">The IEEE Computer Society hackathon, September 2023</figcaption></figure>
+      <figure class="wide" style="--r:1.778"><img src="img/ieee.jpg" width="880" height="495" loading="lazy" decoding="async" alt="A speaker on stage behind rows of open laptops, next to an IEEE Computer Society sign"><figcaption class="cap">The IEEE Computer Society hackathon</figcaption></figure>
       <figure class="wide" style="--r:1.279"><img src="img/ecell.jpg" width="1200" height="938" loading="lazy" decoding="async" alt="Ashneer Grover on stage with three hosts under the E-Cell VIT logo"><figcaption class="cap">At Ashneer Grover’s session with E-Cell VIT, April 2024</figcaption></figure>
     </div>
     <ul class="rest">
@@ -765,7 +828,7 @@ details[open]::details-content{height:auto}
 </script>
 
 <script>
-/* Only the name moves on its own, once, when the page opens. Everything else waits to be clicked. */
+/* Small motions that show something: a chart rising, a line filling in. All of it is skipped when the visitor asks for reduced motion. */
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* runs fn once el is close to the screen */
 const seen = (el, fn, margin) => {
@@ -782,17 +845,30 @@ const loop = (el, fn) => {
   new IntersectionObserver(es => { on = es[es.length - 1].isIntersecting; kick(); }).observe(el);
   return {play() { want = true; kick(); }, stop() { want = false; }};
 };
-/* the menu shows which section you're in */
+/* the whole page takes on the color of the section you're reading, and the menu shows which one that is */
 (() => {
-  const list = [...document.querySelectorAll('main > section')], links = document.getElementById('links'); let now = -1;
+  const list = [...document.querySelectorAll('main > section')], links = document.getElementById('links'), root = document.documentElement, theme = document.querySelector('meta[name=theme-color]'), tones = list.map(s => getComputedStyle(s).backgroundColor); let now = -1;
+  if (!still) root.classList.add('flow');
   const go = () => {
     const y = innerHeight * .5; let i = list.findLastIndex(s => s.getBoundingClientRect().top < y); if (scrollY + innerHeight > document.documentElement.scrollHeight - 4) i = list.length - 1;
-    if (i === now) return; now = i;
+    i = Math.max(i, 0); if (i === now) return; now = i;
+    root.style.setProperty('--bg', tones[i]); theme.content = tones[i];
     links.querySelectorAll('[aria-current]').forEach(a => a.removeAttribute('aria-current'));
-    if (i >= 0) links.querySelector(`a[href="#${list[i].id}"]`)?.setAttribute('aria-current', 'true');
+    links.querySelector(`a[href="#${list[i].id}"]`)?.setAttribute('aria-current', 'true');
   };
   addEventListener('scroll', go, {passive: true}); addEventListener('resize', go, {passive: true}); go();
 })();
+
+/* internships: the line fills as you read down it */
+(() => {
+  if (still) return;
+  const jobs = [...document.querySelectorAll('.job')]; document.getElementById('experience').classList.add('draws');
+  const go = () => { const y = innerHeight * .62; jobs.forEach(j => { const r = j.querySelector('.rail').getBoundingClientRect(); j.style.setProperty('--p', Math.max(0, Math.min(1, (y - r.top - 14) / (r.height + 54))).toFixed(3)); j.classList.toggle('hit', r.top + 14 < y); }); };
+  addEventListener('scroll', go, {passive: true}); addEventListener('resize', go, {passive: true}); go();
+})();
+
+/* results that draw themselves once, when you get to them */
+if (!still) for (const s of ['#fedcbChart', '#p-notevault table', '#rag']) { const el = document.querySelector(s); if (!el) continue; el.classList.add('wait'); seen(el, () => el.classList.remove('wait'), '0px 0px -25% 0px'); }
 </script>
 
 <script>
@@ -852,7 +928,8 @@ addEventListener('scroll', () => $('#nav').classList.toggle('scrolled', scrollY 
     const t = b && b.dataset.tool, u = b && b.dataset.use;
     const on = links.filter(l => l.t === t || l.u === u);
     map.classList.toggle('on', !!b);
-    links.forEach(l => { if (!l.el) return; const hot = on.includes(l); l.el.classList.toggle('hot', hot); if (hot) svg.append(l.el); });
+    $$('.run', svg).forEach(p => p.remove());
+    links.forEach(l => { if (!l.el) return; const hot = on.includes(l); l.el.classList.toggle('hot', hot); if (hot) { svg.append(l.el); if (!still) { const p = l.el.cloneNode(); p.setAttribute('class', 'run' + (u ? ' back' : '')); svg.append(p); } } });
     tools.forEach(x => x.classList.toggle('hot', x === b || on.some(l => l.t === x.dataset.tool)));
     uses.forEach(x => x.classList.toggle('hot', x === b || on.some(l => l.u === x.dataset.use)));
     if (t) say.innerHTML = `I used <b>${esc(t)}</b> in ${esc(words(on.map(l => l.u)))}.`;
@@ -873,9 +950,10 @@ addEventListener('scroll', () => $('#nav').classList.toggle('scrolled', scrollY 
     const mid = b => { const r = b.getBoundingClientRect(); return (r.top + r.height / 2 - box.top).toFixed(1); };
     const w = box.width, find = (list, k, v) => list.find(b => b.dataset[k] === v);
     svg.innerHTML = links.map(l => { const a = mid(find(tools, 'tool', l.t)), z = mid(find(uses, 'use', l.u)); return `<path stroke="${color(l.t)}" d="M0 ${a}C${w * .45} ${a} ${w * .55} ${z} ${w} ${z}"/>`; }).join('');
-    $$('path', svg).forEach((p, i) => { links[i].el = p; });
+    $$('path', svg).forEach((p, i) => { links[i].el = p; p.setAttribute('pathLength', 1); p.style.setProperty('--i', i); });
     show(kept);
   }
+  if (!still) { map.classList.add('wait'); seen(map, () => { map.classList.remove('wait'); map.classList.add('drawn'); setTimeout(() => map.classList.remove('drawn'), 3200); }, '0px 0px -30% 0px'); }
   new ResizeObserver(draw).observe(map);
   document.fonts.ready.then(draw);
 })();
@@ -900,7 +978,7 @@ addEventListener('scroll', () => $('#nav').classList.toggle('scrolled', scrollY 
     r.counts.forEach((n, i) => {
       const w = Math.floor((dow + i) / 7), y = (dow + i) % 7, d = at(i), m = d.getUTCMonth(), l = level(n);
       if (m !== seen && d.getUTCDate() <= 7 && w < weeks - 2) { g += `<text x="${LEFT + w * P}" y="11">${fmt(d, {month: 'short'})}</text>`; seen = m; }
-      g += `<circle cx="${LEFT + w * P + 7.5}" cy="${TOP + y * P + 3.5}" r="${R[l]}" fill="${FILL[l]}"><title>${fmt(d, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})}: ${n || 'no'} contribution${n === 1 ? '' : 's'}</title></circle>`;
+      g += `<circle style="--i:${i}" cx="${LEFT + w * P + 7.5}" cy="${TOP + y * P + 3.5}" r="${R[l]}" fill="${FILL[l]}"><title>${fmt(d, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})}: ${n || 'no'} contribution${n === 1 ? '' : 's'}</title></circle>`;
     });
     const say = `${r.total.toLocaleString('en')} contributions ${r.key === 'past' ? 'in the past year' : 'in ' + r.label}, on ${busy.length} different days.`;
     $('#cal').innerHTML = `<svg viewBox="0 0 ${LEFT + weeks * P + 2} ${TOP + 7 * P}" role="img" aria-label="${esc(say)}">${g}</svg>`;
@@ -909,6 +987,7 @@ addEventListener('scroll', () => $('#nav').classList.toggle('scrolled', scrollY 
   };
   $('#calBox').hidden = false;
   draw(data.ranges[0]);
+  if (!still) { $('#cal').classList.add('wait'); seen($('#cal'), () => $('#cal').classList.replace('wait', 'pop'), '0px 0px -20% 0px'); }
 })();
 
 /* contact form */
@@ -926,15 +1005,15 @@ $('#contactForm').addEventListener('submit', async e => {
 </script>
 
 <script>
-/* the RepGuard clip, with one Play button */
+/* the RepGuard clip plays while it's on screen, until someone pauses it */
 (() => {
   const v = $('.clip video'); if (!v) return;
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn';
+  let off = still; const b = document.createElement('button'); b.type = 'button'; b.className = 'btn';
   v.removeAttribute('controls'); v.parentNode.append(b);
   const say = () => { b.textContent = v.paused ? 'Play' : 'Pause'; }; v.addEventListener('play', say); v.addEventListener('pause', say); say();
-  const flip = () => { v.paused ? v.play().catch(() => {}) : v.pause(); };
+  const flip = () => { off = !v.paused; off ? v.pause() : v.play().catch(() => {}); };
   b.addEventListener('click', flip); v.addEventListener('click', flip);
-  new IntersectionObserver(es => { if (!es[es.length - 1].isIntersecting) v.pause(); }).observe(v);
+  new IntersectionObserver(es => { if (!es[es.length - 1].isIntersecting) v.pause(); else if (!off) v.play().catch(() => {}); }, {threshold: .4}).observe(v);
 })();
 /* raftsim, the real thing. js/raftsim.js is the repo's own source; this part only draws it and passes on the clicks. */
 (() => {
@@ -1013,9 +1092,9 @@ $('#contactForm').addEventListener('submit', async e => {
     size(); new ResizeObserver(() => { size(); draw(0); }).observe(ring);
     run = loop(box, dt => { step(dt); draw(dt); });
     box.addEventListener('click', e => { const k = e.target.dataset.raft; if (!k) return; if (k === 'play') { held = !paused; return play(paused); } if (k === 'crash' && leader) crash(leader); if (k === 'cut') cut ? heal() : leader && isolate(leader); if (k === 'fix') fix(); wake(); });
-    for (let i = 0; i < 60; i++) step(130); /* start on a working cluster, paused */
+    for (let i = 0; i < 60; i++) step(130); /* start on a working cluster */
     dots = []; tell(`Server ${leader} is the leader. Crash it and the others will vote for a new one.`);
-    draw(0); play(false);
+    draw(0); play(!still);
   }, '300px 0px 300px 0px');
 })();
 
