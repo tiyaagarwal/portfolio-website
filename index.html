@@ -86,6 +86,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hello p + p{margin-top:.7em}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .me img{width:100%;height:auto;border-radius:12px}
+/* photos sit in a frame and drift a little inside it as you scroll past; hovering one moves it closer */
+.ph{display:block;overflow:hidden;border-radius:10px;transform:translateZ(0)}
+.me .ph{border-radius:12px}
+.ph img{display:block}
+.pics .ph img{scale:1.13;translate:0 var(--y,0px);transition:scale .9s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.pics .ph:hover img{scale:1.18}}
 
 /* sections */
 section{background:var(--tone,var(--sky));--bg:var(--tone,var(--sky))}
@@ -154,6 +160,9 @@ summary:hover{color:var(--blue-hi)}
 details li{position:relative;padding-left:20px;margin-top:.6em}
 details li::before{content:"";position:absolute;left:3px;top:.66em;width:5px;height:5px;border-radius:50%;background:var(--ink3)}
 pre{margin:18px 0 0;padding:16px 18px;background:#F1F4FC;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:400 14px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.term .todo{opacity:0}
+.caret{display:inline-block;width:.55em;height:1.15em;margin-right:-.55em;vertical-align:-.22em;background:currentColor;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
 pre + .cap,table + .cap,.shot + .cap{margin-top:10px!important}
 .shot{display:block;margin-top:20px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .shot img{display:block;width:100%;height:auto}
@@ -373,7 +382,7 @@ details[open]::details-content{height:auto}
         <p>I’m graduating in 2027 and open to software development, AI/ML, cyber security and data analyst roles.</p>
         <div class="go"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="mailto:tiya.agarwal04@gmail.com">Email me</a></div>
     </div>
-    <figure class="me"><img src="img/tiya.jpg" width="900" height="1033" alt="Tiya Agarwal smiling in a blue saree on a lawn, holding a bouquet of purple orchids" fetchpriority="high"></figure>
+    <figure class="me"><span class="ph"><img src="img/tiya.jpg" width="900" height="1033" alt="Tiya Agarwal smiling in a blue saree on a lawn, holding a bouquet of purple orchids" fetchpriority="high"></span></figure>
   </div>
 </section>
 
@@ -393,9 +402,9 @@ details[open]::details-content{height:auto}
       </dl>
     </div>
     <div class="row">
-      <figure style="--r:0.750"><img src="img/dance.jpg" width="720" height="960" loading="lazy" decoding="async" alt="Tiya in a one-handed backbend on a wooden studio floor"><figcaption class="cap">Dancing, April 2025</figcaption></figure>
-      <figure style="--r:0.871"><img src="img/speaking.jpg" width="900" height="1033" loading="lazy" decoding="async" alt="Tiya hosting at the front of a classroom, a hand-lettered maths poster on the board behind"><figcaption class="cap">Hosting a tech competition for the SIAM chapter</figcaption></figure>
-      <figure class="wide" style="--r:1.814"><img src="img/prize.jpg" width="907" height="500" loading="lazy" decoding="async" alt="Eleven dancers in white shirts and bright dupattas on stage, holding the prize envelope"><figcaption class="cap">First prize in group dance at Primavera, VIT, November 2023</figcaption></figure>
+      <figure style="--r:0.750"><span class="ph"><img src="img/dance.jpg" width="720" height="960" loading="lazy" decoding="async" alt="Tiya in a one-handed backbend on a wooden studio floor"></span><figcaption class="cap">Dancing, April 2025</figcaption></figure>
+      <figure style="--r:0.871"><span class="ph"><img src="img/speaking.jpg" width="900" height="1033" loading="lazy" decoding="async" alt="Tiya hosting at the front of a classroom, a hand-lettered maths poster on the board behind"></span><figcaption class="cap">Hosting a tech competition for the SIAM chapter</figcaption></figure>
+      <figure class="wide" style="--r:1.814"><span class="ph"><img src="img/prize.jpg" width="907" height="500" loading="lazy" decoding="async" alt="Eleven dancers in white shirts and bright dupattas on stage, holding the prize envelope"></span><figcaption class="cap">First prize in group dance at Primavera, VIT, November 2023</figcaption></figure>
     </div>
   </div>
 </section>
@@ -623,12 +632,12 @@ Most likely affected area class: 0 (88.00%)
       <figure><span class="shot"><img src="img/sih.jpg" width="1596" height="1020" loading="lazy" decoding="async" alt="Disaster Learning Modules page with cards for earthquake, fire, flood, pandemic, cyclone and general safety, each with a progress bar"></span><figcaption class="cap">The learning page from our prototype, running on sample data.</figcaption></figure>
     </article>
     <div class="row">
-      <figure class="wide" style="--r:1.905"><img src="img/arcs.jpg" width="1400" height="735" loading="lazy" decoding="async" alt="Tiya in an orange T-shirt waving at a table of teammates and laptops in a packed hall"><figcaption class="cap">About five in the morning at the ARCS hackathon</figcaption></figure>
-      <figure class="wide" style="--r:1.465"><img src="img/gravitas.jpg" width="1200" height="819" loading="lazy" decoding="async" alt="Tiya and a teammate in matching graVITas’23 T-shirts, a laptop open between them"><figcaption class="cap">With a teammate at graVITas, VIT’s tech fest, 2023</figcaption></figure>
+      <figure class="wide" style="--r:1.905"><span class="ph"><img src="img/arcs.jpg" width="1400" height="735" loading="lazy" decoding="async" alt="Tiya in an orange T-shirt waving at a table of teammates and laptops in a packed hall"></span><figcaption class="cap">About five in the morning at the ARCS hackathon</figcaption></figure>
+      <figure class="wide" style="--r:1.465"><span class="ph"><img src="img/gravitas.jpg" width="1200" height="819" loading="lazy" decoding="async" alt="Tiya and a teammate in matching graVITas’23 T-shirts, a laptop open between them"></span><figcaption class="cap">With a teammate at graVITas, VIT’s tech fest, 2023</figcaption></figure>
     </div>
     <div class="row">
-      <figure class="wide" style="--r:1.778"><img src="img/ieee.jpg" width="880" height="495" loading="lazy" decoding="async" alt="A speaker on stage behind rows of open laptops, next to an IEEE Computer Society sign"><figcaption class="cap">The IEEE Computer Society hackathon</figcaption></figure>
-      <figure class="wide" style="--r:1.279"><img src="img/ecell.jpg" width="1200" height="938" loading="lazy" decoding="async" alt="Ashneer Grover on stage with three hosts under the E-Cell VIT logo"><figcaption class="cap">At Ashneer Grover’s session with E-Cell VIT, April 2024</figcaption></figure>
+      <figure class="wide" style="--r:1.778"><span class="ph"><img src="img/ieee.jpg" width="880" height="495" loading="lazy" decoding="async" alt="A speaker on stage behind rows of open laptops, next to an IEEE Computer Society sign"></span><figcaption class="cap">The IEEE Computer Society hackathon</figcaption></figure>
+      <figure class="wide" style="--r:1.279"><span class="ph"><img src="img/ecell.jpg" width="1200" height="938" loading="lazy" decoding="async" alt="Ashneer Grover on stage with three hosts under the E-Cell VIT logo"></span><figcaption class="cap">At Ashneer Grover’s session with E-Cell VIT, April 2024</figcaption></figure>
     </div>
     <ul class="rest">
 
@@ -865,6 +874,40 @@ const loop = (el, fn) => {
   const jobs = [...document.querySelectorAll('.job')]; document.getElementById('experience').classList.add('draws');
   const go = () => { const y = innerHeight * .62; jobs.forEach(j => { const r = j.querySelector('.rail').getBoundingClientRect(); j.style.setProperty('--p', Math.max(0, Math.min(1, (y - r.top - 14) / (r.height + 54))).toFixed(3)); j.classList.toggle('hit', r.top + 14 < y); }); };
   addEventListener('scroll', go, {passive: true}); addEventListener('resize', go, {passive: true}); go();
+})();
+
+/* photos drift inside their frames as they pass the middle of the screen */
+(() => {
+  if (still) return;
+  const all = [...document.querySelectorAll('.ph')], near = new Set(); let raf = 0;
+  document.documentElement.classList.add('pics');
+  const go = () => { raf = 0; const h = innerHeight; near.forEach(f => { const r = f.getBoundingClientRect(), p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - h / 2) / (h / 2 + r.height / 2))); f.firstElementChild.style.setProperty('--y', (-p * r.height * .06).toFixed(1) + 'px'); }); };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(go); };
+  const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? near.add(e.target) : near.delete(e.target)); ask(); }, {rootMargin: '10% 0px'});
+  all.forEach(f => io.observe(f));
+  addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask, {passive: true});
+})();
+
+/* terminal output plays back the way it printed: the command is typed, then each line comes out. The text is there the whole time, only hidden, so nothing on the page moves. */
+(() => {
+  if (still) return;
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const prep = pre => {
+    const lines = pre.textContent.split('\n'), m = lines[0].match(/^(\$ |.*: )(.+)$/);
+    pre.innerHTML = lines.map((l, i) => i === 0 && m ? `<span>${esc(m[1])}<span class="typed"></span><i class="caret"></i><span class="todo">${esc(m[2])}</span></span>` : `<span class="todo">${esc(l)}</span>`).join('\n');
+    pre.classList.add('term');
+    return () => {
+      const todo = pre.querySelector('.typed + .caret + .todo'), typed = pre.querySelector('.typed'), caret = pre.querySelector('.caret'), rest = [...pre.querySelectorAll(':scope > .todo')];
+      const word = todo ? todo.textContent : ''; let k = 0;
+      const type = () => { if (k < word.length) { typed.textContent = word.slice(0, ++k); todo.textContent = word.slice(k); setTimeout(type, 45 + Math.random() * 50); } else { todo?.remove(); setTimeout(out, 380); } };
+      const out = () => { caret?.remove(); const l = rest.shift(); if (!l) return; l.classList.remove('todo'); setTimeout(out, l.textContent.trim() ? 170 : 60); };
+      setTimeout(type, 250);
+    };
+  };
+  const raft = document.querySelector('#p-raftsim pre');
+  if (raft) { const go = prep(raft); seen(raft, go, '0px 0px -30% 0px'); }
+  const sih = document.querySelector('#sih details');
+  if (sih) { const go = prep(sih.querySelector('pre')); sih.addEventListener('toggle', () => sih.open && go(), {once: true}); }
 })();
 
 /* results that draw themselves once, when you get to them */
