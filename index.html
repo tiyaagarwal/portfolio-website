@@ -160,6 +160,7 @@ summary:hover{color:var(--blue-hi)}
 details li{position:relative;padding-left:20px;margin-top:.6em}
 details li::before{content:"";position:absolute;left:3px;top:.66em;width:5px;height:5px;border-radius:50%;background:var(--ink3)}
 pre{margin:18px 0 0;padding:16px 18px;background:#F1F4FC;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:400 14px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 .term .todo{opacity:0}
 .caret{display:inline-block;width:.55em;height:1.15em;margin-right:-.55em;vertical-align:-.22em;background:currentColor;animation:caret 1s steps(1) infinite}
 @keyframes caret{50%{opacity:0}}
@@ -908,6 +909,27 @@ const loop = (el, fn) => {
   if (raft) { const go = prep(raft); seen(raft, go, '0px 0px -30% 0px'); }
   const sih = document.querySelector('#sih details');
   if (sih) { const go = prep(sih.querySelector('pre')); sih.addEventListener('toggle', () => sih.open && go(), {once: true}); }
+})();
+
+/* the first prize photo gets confetti, once, in the colors of the dupattas in it */
+(() => {
+  if (still) return;
+  const img = document.querySelector('img[src="img/prize.jpg"]'); if (!img) return;
+  const cols = ['#F6B800', '#E5287A', '#3FA34D', '#D62839', '#2F44D6', '#FF8A00'];
+  const burst = () => {
+    const c = document.createElement('canvas'), x = c.getContext('2d'), d = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+    c.width = W * d; c.height = H * d; c.setAttribute('aria-hidden', 'true'); c.className = 'confetti'; document.body.append(c); x.scale(d, d);
+    const r = img.getBoundingClientRect(), n = W < 600 ? 70 : 120, bits = [];
+    for (let i = 0; i < n; i++) { const L = i % 2 === 0;
+      bits.push({x: L ? r.left + 10 : r.right - 10, y: r.bottom - 10, vx: (L ? 1 : -1) * (1.5 + Math.random() * 5.5), vy: -(9 + Math.random() * 7), w: 7 + Math.random() * 5, h: 10 + Math.random() * 7, t: Math.random() * 6, s: .08 + Math.random() * .16, c: cols[i % cols.length]}); }
+    let last = performance.now(), age = 0;
+    const step = now => { const dt = Math.min(2.5, (now - last) / 16.7); last = now; age += dt * 16.7; x.clearRect(0, 0, W, H); let live = 0;
+      for (const b of bits) { b.vy = Math.min(b.vy + .26 * dt, 2.6 + b.s * 6); b.vx *= Math.pow(.97, dt); b.x += b.vx * dt + Math.sin(b.t) * 1.1; b.y += b.vy * dt; b.t += b.s * dt;
+        if (b.y < H + 20) live++; x.save(); x.translate(b.x, b.y); x.rotate(b.t); x.scale(1, Math.cos(b.t * 1.7)); x.globalAlpha = Math.max(0, Math.min(1, (6000 - age) / 900)); x.fillStyle = b.c; x.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); x.restore(); }
+      if (live && age < 6000) requestAnimationFrame(step); else c.remove(); };
+    requestAnimationFrame(step);
+  };
+  seen(img, burst, '0px 0px -40% 0px');
 })();
 
 /* results that draw themselves once, when you get to them */
