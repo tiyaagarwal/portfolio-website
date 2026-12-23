@@ -95,7 +95,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* sections */
 section{background:var(--tone,var(--sky));--bg:var(--tone,var(--sky))}
-#about{--tone:var(--butter)}#experience{--tone:var(--lilac)}#skills,#achievements{--tone:var(--apricot)}#github{--tone:var(--lilac)}#contact{--tone:var(--marigold);--ink2:#2C3260;--ink3:#3A4068;--line2:rgba(27,33,80,.5)}
+#contact{--tone:var(--marigold);--ink2:#2C3260;--ink3:#3A4068;--line2:rgba(27,33,80,.5)}
 /* the page itself takes the color of the section you're in, so the sections are clear */
 .flow{background-color:var(--bg);transition:background-color .7s}
 .flow section,.flow footer{background:none}
@@ -160,7 +160,7 @@ summary:hover{color:var(--blue-hi)}
 details li{position:relative;padding-left:20px;margin-top:.6em}
 details li::before{content:"";position:absolute;left:3px;top:.66em;width:5px;height:5px;border-radius:50%;background:var(--ink3)}
 pre{margin:18px 0 0;padding:16px 18px;background:#F1F4FC;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:400 14px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 .term .todo{opacity:0}
 .caret{display:inline-block;width:.55em;height:1.15em;margin-right:-.55em;vertical-align:-.22em;background:currentColor;animation:caret 1s steps(1) infinite}
 @keyframes caret{50%{opacity:0}}
@@ -353,6 +353,7 @@ details[open]::details-content{height:auto}
 @media (max-width:480px){.media{gap:12px}.media img + img{margin-top:8px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,::details-content{transition:none!important;animation:none!important}}
 </style>
+<link rel="modulepreload" href="js/raftsim.js">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -911,25 +912,26 @@ const loop = (el, fn) => {
   if (sih) { const go = prep(sih.querySelector('pre')); sih.addEventListener('toggle', () => sih.open && go(), {once: true}); }
 })();
 
-/* the first prize photo gets confetti, once, in the colors of the dupattas in it */
+/* confetti falls behind the page once, as it opens after the name comes together */
 (() => {
   if (still) return;
-  const img = document.querySelector('img[src="img/prize.jpg"]'); if (!img) return;
-  const cols = ['#F6B800', '#E5287A', '#3FA34D', '#D62839', '#2F44D6', '#FF8A00'];
-  const burst = () => {
+  const cols = ['#F6B800', '#E5287A', '#3FA34D', '#D62839', '#2F44D6', '#FF8A00'], root = document.documentElement;
+  const rain = () => {
+    if (scrollY > innerHeight) return;
     const c = document.createElement('canvas'), x = c.getContext('2d'), d = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
-    c.width = W * d; c.height = H * d; c.setAttribute('aria-hidden', 'true'); c.className = 'confetti'; document.body.append(c); x.scale(d, d);
-    const r = img.getBoundingClientRect(), n = W < 600 ? 70 : 120, bits = [];
-    for (let i = 0; i < n; i++) { const L = i % 2 === 0;
-      bits.push({x: L ? r.left + 10 : r.right - 10, y: r.bottom - 10, vx: (L ? 1 : -1) * (1.5 + Math.random() * 5.5), vy: -(9 + Math.random() * 7), w: 7 + Math.random() * 5, h: 10 + Math.random() * 7, t: Math.random() * 6, s: .08 + Math.random() * .16, c: cols[i % cols.length]}); }
+    c.width = W * d; c.height = H * d; c.setAttribute('aria-hidden', 'true'); c.className = 'confetti'; document.body.prepend(c); x.scale(d, d);
+    const n = W < 600 ? 60 : 120, bits = [];
+    for (let i = 0; i < n; i++) bits.push({x: Math.random() * W, y: -20 - Math.random() * H * .6, vx: (Math.random() - .5) * 1.6, vy: 1 + Math.random() * 2, w: 7 + Math.random() * 5, h: 10 + Math.random() * 7, t: Math.random() * 6, s: .05 + Math.random() * .12, c: cols[i % cols.length]});
     let last = performance.now(), age = 0;
     const step = now => { const dt = Math.min(2.5, (now - last) / 16.7); last = now; age += dt * 16.7; x.clearRect(0, 0, W, H); let live = 0;
-      for (const b of bits) { b.vy = Math.min(b.vy + .26 * dt, 2.6 + b.s * 6); b.vx *= Math.pow(.97, dt); b.x += b.vx * dt + Math.sin(b.t) * 1.1; b.y += b.vy * dt; b.t += b.s * dt;
-        if (b.y < H + 20) live++; x.save(); x.translate(b.x, b.y); x.rotate(b.t); x.scale(1, Math.cos(b.t * 1.7)); x.globalAlpha = Math.max(0, Math.min(1, (6000 - age) / 900)); x.fillStyle = b.c; x.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); x.restore(); }
-      if (live && age < 6000) requestAnimationFrame(step); else c.remove(); };
+      for (const b of bits) { b.vy = Math.min(b.vy + .05 * dt, 1.6 + b.s * 12); b.x += b.vx * dt + Math.sin(b.t) * .9; b.y += b.vy * dt; b.t += b.s * dt;
+        if (b.y < H + 20) live++; x.save(); x.translate(b.x, b.y); x.rotate(b.t); x.scale(1, Math.cos(b.t * 1.7)); x.globalAlpha = Math.max(0, Math.min(1, (9000 - age) / 1200)); x.fillStyle = b.c; x.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); x.restore(); }
+      if (live && age < 9000) requestAnimationFrame(step); else c.remove(); };
     requestAnimationFrame(step);
   };
-  seen(img, burst, '0px 0px -40% 0px');
+  const go = () => setTimeout(rain, 150);
+  if (!root.classList.contains('boot-on')) addEventListener('load', go, {once: true});
+  else { const mo = new MutationObserver(() => { if (!root.classList.contains('boot-on')) { mo.disconnect(); go(); } }); mo.observe(root, {attributes: true, attributeFilter: ['class']}); }
 })();
 
 /* results that draw themselves once, when you get to them */
@@ -1148,7 +1150,7 @@ $('#contactForm').addEventListener('submit', async e => {
   const wake = () => { if (!paused) return; still || held ? draw(16) : play(true); };
   function play(on) { paused = !on; $('[data-raft=play]', box).textContent = on ? 'Pause' : 'Play'; on ? run.play() : run.stop(); }
 
-  seen(box, async () => {
+  const init = async () => {
     let Cluster; try { ({Cluster} = await import('./js/raftsim.js')); } catch { box.hidden = true; return; }
     c = new Cluster({size: 5, seed, network: {minDelay: 9, maxDelay: 32}, raft: {preVote: true, checkQuorum: true, snapshotThreshold: 40}});
     const note = lost => (from, to, m, d = 24) => { const es = m.type === 'AppendEntries' && m.entries.length, vote = /Vote|TimeoutNow/.test(m.type); dots.push({from, to, t0: clock, t1: clock + d, lost, big: es || vote, c: es ? col(m.entries.at(-1).term) : vote ? '#FFB627' : '#8A93B8'}); };
@@ -1160,7 +1162,10 @@ $('#contactForm').addEventListener('submit', async e => {
     for (let i = 0; i < 60; i++) step(130); /* start on a working cluster */
     dots = []; tell(`Server ${leader} is the leader. Crash it and the others will vote for a new one.`);
     draw(0); play(!still);
-  }, '300px 0px 300px 0px');
+  };
+  /* starts as soon as the page has loaded, so it's already running by the time you scroll to it */
+  const soon = () => (window.requestIdleCallback || setTimeout)(init, {timeout: 1500});
+  document.readyState === 'complete' ? soon() : addEventListener('load', soon, {once: true});
 })();
 
 /* RepGuard: a simulated curl goes through the firmware's own steps (find the rep, take 12 measurements, ask the 7 trees) */
