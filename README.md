@@ -9,7 +9,7 @@ My portfolio: internships, projects, the tools I use and where I used them, and 
 Plain HTML, CSS and JavaScript. The page is one file, `index.html`, with no build step and no dependencies.
 
 - The typeface is General Sans, from Fontshare.
-- `js/raftsim.js` is the real [raftsim](https://github.com/tiyaagarwal/raftsim) source with the types removed and two hooks added so the page can draw messages. Visitors can crash its servers.
+- `js/raftsim.js` is the real [raftreplay](https://github.com/tiyaagarwal/raftreplay) source (renamed from raftsim) with the types removed and two hooks added so the page can draw messages. Visitors can crash its servers.
 - `img/repguard.mp4` is a clip of the real RepGuard prototype, cropped and without sound.
 - The RepGuard demo runs the same decision trees as the [firmware](https://github.com/tiyaagarwal/RepGuard), on simulated reps.
 - When the page opens, the name breaks into small pieces and comes back together. After that nothing moves until you click it.
